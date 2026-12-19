@@ -1140,6 +1140,32 @@ tr.flash{animation:rowflash 1.5s ease-out}
 .mg-prop-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .mg-prop-row .mg-pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ===== meeting select tiles + time windows (standalone meetings model) ===== */
+.ws-win-note{display:flex;align-items:flex-start;gap:8px;background:#FBFCFD;border:1px dashed #E3E8EC;border-radius:9px;padding:8px 12px;font-size:10.5px;font-weight:700;color:#5E6C79;margin:2px 0 10px;line-height:1.5}
+.ws-win-note svg{width:13px;height:13px;stroke:#8A959E;fill:none;stroke-width:1.9;stroke-linecap:round;flex:none;margin-top:1px}
+.ws-slot-grid2{grid-template-columns:repeat(2,1fr);max-width:520px}
+.ws-mtiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ws-mtile{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid #D8DFE5;border-radius:11px;padding:11px 13px;cursor:pointer;font-family:inherit;text-align:left;transition:.14s;position:relative}
+.ws-mtile:hover{border-color:#E9B48F}
+.ws-mtile.sel{border-color:var(--orange);background:#FFF6EC;box-shadow:0 0 0 2px #EA771D2E}
+.ws-mtile .radio{width:15px;height:15px;border-radius:50%;border:1.5px solid #C3CCD4;flex:none;margin-top:2px;position:relative}
+.ws-mtile.sel .radio{border-color:var(--orange)}
+.ws-mtile.sel .radio::after{content:'';position:absolute;inset:2.5px;border-radius:50%;background:var(--orange)}
+.ws-mtile .mt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ws-mtile .mt-date{font-size:11.5px;font-weight:800;color:var(--ink)}
+.ws-mtile .mt-sub{font-size:10.5px;font-weight:600;color:#71808D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws-mtile .mt-meta{font-size:9.5px;font-weight:700;color:#8A959E}
+.ws-mtile .mt-id{font-size:9px;font-weight:800;color:#B25A0E;background:var(--soft);border-radius:6px;padding:2px 7px;flex:none;margin-top:2px}
+.ws-mtile-empty{border:1.5px dashed #E3C98F;background:#FFFCF4;border-radius:11px;padding:16px;font-size:11.5px;font-weight:700;color:#8A5A11;text-align:center}
+.ws-mt-row{grid-template-columns:repeat(2,1fr)}
+.mg-idchip{display:inline-block;font-size:9px;font-weight:800;color:#B25A0E;background:var(--soft);border-radius:6px;padding:1px 7px;margin-left:7px;vertical-align:2px;letter-spacing:.02em}
+.mg-pr{display:inline-flex;align-items:center;gap:12px}
+.mg-shift{color:#B25A0E;font-weight:800}
+.mg-shift:hover{text-decoration:underline}
+.mg-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 13px}
+.mg-noagenda{font-size:10.5px;font-weight:700;color:#8A959E}
+@media (max-width:900px){.ws-mtiles{grid-template-columns:1fr}.ws-mt-row{grid-template-columns:1fr}.ws-slot-grid2{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -3115,7 +3141,7 @@ function visibleProposals(){
 function seed(){
   var actives=[
     {id:'PAC/2026/041|v1',num:'PAC/2026/041',ver:'v1',doc:'pacnote',title:'Vendor rationalisation — supply chain spend categories',type:'new',owner:'Ravi Menon',scheduler:'Anita Desai',uploadAccess:['Vikram Rao','Sneha Iyer'],
-      meeting:{date:'2026-12-19',time:'11:00',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',agenda:6,quorum:5,held:false,heldOn:''},
+      mtgId:'MTG-2026-014',
       teamLeader:'Kavitha Nair',groupHead:'Prakash Rao',supportGroups:['Risk & Compliance','Finance','Legal'],product:'Procurement & Supply Chain',
       summary:'Rationalise the vendor base across supply chain spend categories, consolidating 42 vendors into 18 approved vendors with standardised payment and delivery terms.',
       keywords:['Vendor','Spend','Rationalisation','Procurement'],ecMode:'E-circular only',ecDate:'2027-01-15',
@@ -3127,31 +3153,31 @@ function seed(){
       val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:2,na:[],created:'8 Dec 2026',last:'2 days ago',link:'',reviewNotes:[]},
     {id:'PAC/2026/041|v1.1',num:'PAC/2026/041',ver:'v1.1',doc:'pacnote',title:'Addendum — vendor rationalisation (GST clause update)',type:'addendum',owner:'Ravi Menon',scheduler:'Ravi Menon',uploadAccess:['Vikram Rao'],
-      meeting:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-02-01',
+      mtgId:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-02-01',
       comments:[],versions:[],reviewNotes:[],val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:1,na:[0],created:'10 Dec 2026',last:'1 day ago',link:'PAC/2026/041'},
     {id:'MAN/2026/012|v1',num:'MAN/2026/012',ver:'v1',doc:'manual',title:'Credit Operations Manual — consolidation of revised sections',type:'new',owner:'Sneha Iyer',scheduler:'Anita Desai',uploadAccess:['Vikram Rao'],
-      meeting:{date:'2026-12-19',time:'11:00',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',agenda:6,quorum:5,held:false,heldOn:''},
+      mtgId:'MTG-2026-014',
       teamLeader:'—',groupHead:'—',supportGroups:[],product:'Credit Administration',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
       comments:[],versions:[],reviewNotes:[],val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:1,na:[],created:'11 Dec 2026',last:'Today',link:''},
     {id:'OG/2026/004|v2',num:'OG/2026/004',ver:'v2',doc:'og',title:'Review of KYC operating guideline — periodic updation cycle',type:'review',owner:'Vikram Rao',scheduler:'Vikram Rao',uploadAccess:['Sneha Iyer'],
-      meeting:null,teamLeader:'Kavitha Nair',groupHead:'Prakash Rao',supportGroups:['Risk & Compliance'],product:'Retail Banking',
+      mtgId:null,teamLeader:'Kavitha Nair',groupHead:'Prakash Rao',supportGroups:['Risk & Compliance'],product:'Retail Banking',
       summary:'Review the KYC operating guideline and align the periodic updation cycle with the latest master direction.',
       keywords:['KYC','Review','OG'],ecMode:'E-circular only',ecDate:'2027-01-15',
       comments:[],versions:[{v:1,name:'KYC_OG_v1.pdf',by:'Vikram Rao',at:'7 Dec 2026',revised:false},{v:2,name:'KYC_OG_v2.pdf',by:'Vikram Rao',at:'10 Dec 2026',revised:true}],
       reviewNotes:['OG/2026/004 — KYC operating guideline'],val:{tl:true,tlBy:'Kavitha Nair',tlAt:'11 Dec 2026',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:3,na:[0,4],created:'6 Dec 2026',last:'1 day ago',link:''},
     {id:'SOP/2026/019|v1',num:'SOP/2026/019',ver:'v1',doc:'sop',title:'SOP — doorstep banking agent verification',type:'new',owner:'Meera Krishnan',scheduler:'Meera Krishnan',uploadAccess:[],
-      meeting:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
+      mtgId:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
       comments:[],versions:[],reviewNotes:[],val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:1,na:[0,4],created:'10 Dec 2026',last:'1 day ago',link:''},
     {id:'PAC/2026/038|v1',num:'PAC/2026/038',ver:'v1',doc:'pacnote',title:'Delegation of approval authority — retail assets',type:'new',owner:'Sneha Iyer',scheduler:'Sneha Iyer',uploadAccess:['Vikram Rao'],
-      meeting:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
+      mtgId:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
       comments:[],versions:[],reviewNotes:[],val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:0,na:[],created:'10 Dec 2026',last:'1 day ago',link:''},
     {id:'PAC/2024/115|v2',num:'PAC/2024/115',ver:'v2',doc:'pacnote',title:'Review of existing credit appraisal note (2024/115)',type:'review',owner:'Vikram Rao',scheduler:'Meera Krishnan',uploadAccess:['Sneha Iyer'],
-      meeting:{date:'2026-12-12',time:'15:00',duration:'60 min',venue:'North Tower - BKC, Mumbai',mode:'Video conference',agenda:3,quorum:4,held:false,heldOn:''},
+      mtgId:'MTG-2026-009',
       teamLeader:'Kavitha Nair',groupHead:'Prakash Rao',supportGroups:['Risk & Compliance','Legal'],product:'Credit Administration',
       summary:'Review the credit appraisal note issued in 2024 and align the appraisal triggers with the current portfolio quality metrics.',
       keywords:['Credit','Appraisal','Review'],ecMode:'E-circular only',ecDate:'2027-02-01',
@@ -3162,7 +3188,7 @@ function seed(){
       val:{tl:true,tlBy:'Kavitha Nair',tlAt:'9 Dec 2026',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:3,na:[],created:'5 Dec 2026',last:'4 days ago',link:'',reviewNotes:['PAC/2024/115 — Credit appraisal note']},
     {id:'PAC/2023/077|v2',num:'PAC/2023/077',ver:'v2',doc:'pacnote',title:'Discontinuation of legacy ECS mandate process',type:'discontinuation',owner:'Meera Krishnan',scheduler:'Meera Krishnan',uploadAccess:['Rohit Shetty'],
-      meeting:{date:'2026-12-15',time:'10:00',duration:'60 min',venue:'Corporate Centre - BKC, Mumbai',mode:'In-person',agenda:4,quorum:4,held:false,heldOn:''},
+      mtgId:'MTG-2026-011',
       teamLeader:'Prakash Rao',groupHead:'Anita Desai',supportGroups:['Operations','Legal'],product:'Operations',
       summary:'Discontinue the legacy ECS mandate process in line with the revised payment systems circular, migrating active mandates to the new platform.',
       keywords:['ECS','Discontinuation','Payments'],ecMode:'E-circular only',ecDate:'2027-01-01',
@@ -3173,7 +3199,7 @@ function seed(){
       val:{tl:true,tlBy:'Prakash Rao',tlAt:'9 Dec 2026',gh:true,ghBy:'Anita Desai',ghAt:'10 Dec 2026'},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:4,na:[],created:'3 Dec 2026',last:'3 days ago',link:'',reviewNotes:[]},
     {id:'PAC/2026/029|v1',num:'PAC/2026/029',ver:'v1',doc:'pacnote',title:'Outsourcing of print statement dispatch',type:'new',owner:'Arjun Nair',scheduler:'Anita Desai',uploadAccess:['Vikram Rao'],
-      meeting:{date:'2026-11-20',time:'11:30',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',agenda:5,quorum:5,held:true,heldOn:'20 Nov 2026'},
+      mtgId:'MTG-2026-005',
       teamLeader:'Kavitha Nair',groupHead:'Prakash Rao',supportGroups:['Operations','Finance'],product:'Operations',
       summary:'Outsource print statement dispatch to a single vendor with service levels on TAT and print quality.',
       keywords:['Outsourcing','Statement','Dispatch'],ecMode:'E-circular only',ecDate:'2027-01-15',
@@ -3183,7 +3209,7 @@ function seed(){
       decision:{outcome:'Approved with conditions',remarks:'Approve subject to the exit clause and DDC requirement being incorporated in the final note.',by:'PAC Secretariat',at:'21 Nov 2026'},
       finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:6,na:[],created:'9 Nov 2026',last:'1 day ago',link:'',reviewNotes:[]},
     {id:'PAC/2025/071|v2',num:'PAC/2025/071',ver:'v2',doc:'pacnote',title:'Review of trade finance pricing note (2025/071)',type:'review',owner:'Divya Menon',scheduler:'Rohit Shetty',uploadAccess:['Sneha Iyer'],
-      meeting:{date:'2026-11-12',time:'14:00',duration:'60 min',venue:'North Tower - BKC, Mumbai',mode:'Video conference',agenda:2,quorum:4,held:true,heldOn:'12 Nov 2026'},
+      mtgId:'MTG-2026-003',
       teamLeader:'Kavitha Nair',groupHead:'Prakash Rao',supportGroups:['Finance','Risk & Compliance'],product:'Transaction Banking',
       summary:'Review the trade finance pricing note issued in 2025 and update the pricing grid for the current financial year.',
       keywords:['Trade','Pricing','Review'],ecMode:'E-circular only',ecDate:'2027-01-01',
@@ -3194,11 +3220,11 @@ function seed(){
       finalFile:{name:'Trade_pricing_final.pdf',by:'Divya Menon',at:'14 Nov 2026',subject:'Trade finance pricing grid — FY2026-27',effective:'2026-12-01'},
       ormg:{ok:true,by:'S. Banerjee',at:'9 Dec 2026'},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:8,na:[],created:'1 Nov 2026',last:'5 hours ago',link:'',reviewNotes:['PAC/2025/071 — Trade finance pricing note']},
     {id:'MAN/2026/008|v1.1',num:'MAN/2026/008',ver:'v1.1',doc:'manual',title:'Addendum — facilities manual section 4.2',type:'addendum',owner:'Rohit Shetty',scheduler:'Rohit Shetty',uploadAccess:[],
-      meeting:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
+      mtgId:null,teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
       comments:[],versions:[],reviewNotes:[],val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
       decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',status:'in-progress',stage:1,na:[0],created:'6 Dec 2026',last:'2 days ago',link:'MAN/2026/008'},
     {id:'PAC/2026/014|v1',num:'PAC/2026/014',ver:'v1',doc:'pacnote',title:'Centralised vendor onboarding framework',type:'new',owner:'Kavitha Nair',scheduler:'Anita Desai',uploadAccess:['Vikram Rao','Meera Krishnan'],
-      meeting:{date:'2026-10-30',time:'10:00',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',agenda:6,quorum:5,held:true,heldOn:'30 Oct 2026'},
+      mtgId:'MTG-2026-001',
       teamLeader:'Prakash Rao',groupHead:'Anita Desai',supportGroups:['Procurement','Finance','Risk & Compliance'],product:'Procurement & Supply Chain',
       summary:'Centralise vendor onboarding with a single gate for KYC, sanction screening and credit evaluation.',
       keywords:['Vendor','Onboarding','KYC'],ecMode:'E-circular only',ecDate:'2026-11-15',
@@ -3259,6 +3285,57 @@ function synthArchive(){
     }
   });
   return out;
+}
+/* ---------- standalone meetings ----------
+   Meetings exist independently of proposals: the PAC Secretariat schedules
+   them (Workspace → Schedule meeting / Transactions → Manage meeting) and
+   every proposal that requires a meeting links to one of them by mtgId at
+   data entry. Several proposals can share one meeting; a proposal can be
+   shifted to another meeting from Manage meeting. Proposals from the
+   archive keep a read-only embedded meeting object for display. */
+function seedMembers(){
+  return [
+    {id:'10021',name:'Anita Desai',desig:'General Manager',mtype:'Mandated',grp:'A',tc:false},
+    {id:'10045',name:'Vikram Rao',desig:'Senior Manager — Credit Administration',mtype:'Mandated',grp:'A',tc:true},
+    {id:'10108',name:'Kavitha Nair',desig:'Deputy General Manager — Risk & Compliance',mtype:'Mandated',grp:'B',tc:false},
+    {id:'10134',name:'Rohit Shetty',desig:'Manager — Operations',mtype:'Mandated',grp:'B',tc:true},
+    {id:'10189',name:'Prakash Rao',desig:'Chief Manager — IT Governance',mtype:'Mandated',grp:'C',tc:false},
+    {id:'10202',name:'Ravi Menon',desig:'Manager — Procurement',mtype:'Invited',grp:'C',tc:true}
+  ];
+}
+var M0=seedMembers();
+var MEETINGS=[
+  {id:'MTG-2026-001',date:'2026-10-30',start:600,end:690,time:'10:00 am – 11:30 am',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',members:M0,propGroup:'Credit Administration Group',reqAt:['10021','10108'],upAcc:['10045','10073'],quorumOk:true,quorum:6,held:true,heldOn:'30 Oct 2026'},
+  {id:'MTG-2026-003',date:'2026-11-12',start:840,end:900,time:'2:00 pm – 3:00 pm',duration:'60 min',venue:'North Tower - BKC, Mumbai',mode:'Video conference',members:M0,propGroup:'Trade Finance Group',reqAt:['10021','10189'],upAcc:['10073'],quorumOk:true,quorum:6,held:true,heldOn:'12 Nov 2026'},
+  {id:'MTG-2026-005',date:'2026-11-20',start:690,end:780,time:'11:30 am – 1:00 pm',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',members:M0,propGroup:'Branch Operations Group',reqAt:['10021','10108'],upAcc:['10045'],quorumOk:true,quorum:6,held:true,heldOn:'20 Nov 2026'},
+  {id:'MTG-2026-009',date:'2026-12-12',start:900,end:960,time:'3:00 pm – 4:00 pm',duration:'60 min',venue:'North Tower - BKC, Mumbai',mode:'Video conference',members:M0,propGroup:'Risk & Compliance Group',reqAt:['10021','10108','10189'],upAcc:['10073'],quorumOk:true,quorum:6,held:false,heldOn:''},
+  {id:'MTG-2026-011',date:'2026-12-15',start:600,end:660,time:'10:00 am – 11:00 am',duration:'60 min',venue:'Corporate Centre - BKC, Mumbai',mode:'In-person',members:M0,propGroup:'Branch Operations Group',reqAt:['10021','10134'],upAcc:['10237'],quorumOk:true,quorum:6,held:false,heldOn:''},
+  {id:'MTG-2026-014',date:'2026-12-19',start:660,end:750,time:'11:00 am – 12:30 pm',duration:'90 min',venue:'ICICI Towers - BKC, Mumbai',mode:'In-person',members:M0,propGroup:'Credit Administration Group',reqAt:['10021','10108','10189'],upAcc:['10045','10073'],quorumOk:true,quorum:6,held:false,heldOn:''},
+  {id:'MTG-2026-016',date:'2026-12-22',start:570,end:660,time:'9:30 am – 11:00 am',duration:'90 min',venue:'North Tower - BKC, Mumbai',mode:'In-person',members:M0,propGroup:'Payments & Settlements Group',reqAt:['10021','10108'],upAcc:['10045'],quorumOk:true,quorum:6,held:false,heldOn:''},
+  {id:'MTG-2026-017',date:'2026-12-29',start:840,end:930,time:'2:00 pm – 3:30 pm',duration:'90 min',venue:'Leadership Tower - BKC, Mumbai',mode:'In-person',members:M0,propGroup:'Trade Finance Group',reqAt:['10021','10189'],upAcc:['10237'],quorumOk:true,quorum:6,held:false,heldOn:''}
+];
+function mtgById(id){
+  if(!id)return null;
+  for(var i=0;i<MEETINGS.length;i++){if(MEETINGS[i].id===id)return MEETINGS[i]}
+  return null;
+}
+function meetingOf(p){
+  if(!p)return null;
+  if(p.mtgId)return mtgById(p.mtgId);
+  return p.meeting||null;
+}
+function upcomingMeetings(){
+  return MEETINGS.filter(function(m){return !m.held&&future(m.date)}).sort(function(a,b){
+    if(a.date!==b.date)return a.date<b.date?-1:1;
+    return a.start-b.start;
+  });
+}
+function linkedProps(mid){return DATA.filter(function(p){return p.mtgId===mid})}
+function namesOf(ids){return (ids||[]).map(function(id){var e=empById(id);return e?e.name:id})}
+function nextMtgId(){
+  var n=18;
+  MEETINGS.forEach(function(m){var x=/(\d+)$/.exec(m.id);if(x&&+x[1]>=n)n=+x[1]+1});
+  return 'MTG-2026-'+('00'+n).slice(-3);
 }
 var DATA=seed();
 
@@ -3358,7 +3435,8 @@ function naStage0Text(p){
 function lockedPreview(i,p){
   var h='';
   if(i===0){
-    h=p.meeting?meetingCard(p.meeting):'<div class="ws-formsec"><h3>Meeting details</h3><div class="ws-empty" style="padding:16px;border:1px dashed #E3E8EC;border-radius:9px">Meeting details will appear here once the meeting is scheduled.</div></div>';
+    var mp=meetingOf(p);
+    h=mp?meetingCard(mp):'<div class="ws-formsec"><h3>Meeting details</h3><div class="ws-empty" style="padding:16px;border:1px dashed #E3E8EC;border-radius:9px">Meeting details will appear once the proposal is linked to a scheduled meeting.</div></div>';
   }else if(i===1){
     h=dataForm(p,'view');
   }else if(i===2){
@@ -3370,7 +3448,8 @@ function lockedPreview(i,p){
       +signCard('Group Head',p.groupHead,false,'','','Validates after the Team Leader.',false,'x')
       +'</div>';
   }else if(i===4){
-    h=p.meeting?meetingCard(p.meeting):'<div class="ws-empty" style="border:1px dashed #E3E8EC;border-radius:9px">Meeting details will appear here once the meeting is scheduled.</div>';
+    var mp4=meetingOf(p);
+    h=mp4?meetingCard(mp4):'<div class="ws-empty" style="border:1px dashed #E3E8EC;border-radius:9px">Meeting details will appear once the proposal is linked to a scheduled meeting.</div>';
   }else if(i===5){
     h='<div class="ws-empty" style="border:1px dashed #E3E8EC;border-radius:9px">The decision recorded by the PAC Secretariat will appear here after the meeting.</div>';
   }else if(i===6){
@@ -3405,7 +3484,8 @@ function hayFor(p){
   if(p._hay)return p._hay;
   var h=[p.num,p.ver,p.title,p.owner,p.product||'',(p.keywords||[]).join(' '),
     TYPE_META[p.type].label,DOC_META[p.doc].label];
-  if(p.meeting&&p.meeting.date){h.push(p.meeting.date);h.push(fmtD(p.meeting.date));h.push(dateToks(p.meeting.date))}
+  var mp=meetingOf(p);
+  if(mp&&mp.date){h.push(mp.date);h.push(fmtD(mp.date));h.push(dateToks(mp.date))}
   if(p.ec)h.push(String(p.ec));
   p._hay=h.join(' ').toLowerCase();
   return p._hay;
@@ -3417,12 +3497,13 @@ function createdTs(p){
   return p._cts;
 }
 function tpRow(p,role){
+  var mp=meetingOf(p);
   return '<button type="button" class="ws-tp" data-open="'+esc(p.id)+'">'
     +'<span class="ws-tp-main"><span class="num">'+esc(p.num)+'<i class="vv">'+esc(p.ver)+'</i></span>'
     +'<span class="ti">'+esc(p.title)+'</span>'+statusChip(p)+'</span>'
     +'<span class="ws-tp-meta">'+typeChip(p)
     +'<span class="m stg">'+esc(stageLine(p))+'</span>'
-    +'<span class="m">'+IC.cal+(p.meeting?fmtD(p.meeting.date):'No meeting')+'</span>'
+    +'<span class="m">'+IC.cal+(mp?fmtD(mp.date):'No meeting')+'</span>'
     +'<span class="m">'+IC.hash+(p.ec?esc(p.ec):'E-circular not issued')+'</span>'
     +(role?'<span class="m role">'+esc(role)+'</span>':'<span class="m">'+IC.user+'Owner <b>'+esc(p.owner)+'</b></span>')
     +'</span></button>';
@@ -3468,6 +3549,12 @@ function renderWorkspace(){
     +'<div class="ws-de-row">'+Object.keys(DOC_META).map(function(k){
       return '<button type="button" class="ws-de-btn" data-de="'+k+'"><span class="tic">'+IC[DOC_IC[k]]+'</span><b>'+esc(DOC_META[k].label)+'</b><span class="sub">Data entry</span></button>';
     }).join('')+'</div></section>'
+    +'<section class="ws-card"><div class="ws-sec-head"><h2>Meeting scheduling</h2>'
+    +'<span class="ws-count">'+upcomingMeetings().length+' upcoming</span></div>'
+    +'<div class="ws-de-row ws-mt-row">'
+    +'<button type="button" class="ws-de-btn" data-wsm="1"><span class="tic">'+IC.cal+'</span><b>Schedule meeting</b><span class="sub">PAC meeting</span></button>'
+    +'<button type="button" class="ws-de-btn" data-mgnav="1"><span class="tic">'+IC.clock+'</span><b>Manage meeting</b><span class="sub">Transactions — edit · reschedule · shift</span></button>'
+    +'</div></section>'
     +'<section class="ws-card"><div class="ws-sec-head"><h2>Pending proposals</h2>'
     +(admin?'<span class="side">Admin scope</span>':'<span class="side">My scope</span>')
     +'<span class="ws-count" id="wsCount"></span></div>'
@@ -3492,6 +3579,9 @@ function bindLanding(){
   });
   [].slice.call(document.querySelectorAll('[data-de]')).forEach(function(b){
     b.addEventListener('click',function(){initiateWizard(b.dataset.de)});
+  });
+  [].slice.call(document.querySelectorAll('[data-wsm]')).forEach(function(b){
+    b.addEventListener('click',function(){openScheduleMeeting(function(){renderWorkspace()})});
   });
   var q=el('wsQ');
   if(q)q.addEventListener('input',wsDebounce(function(){WSQ.q=q.value;WSQ.limit=20;renderWsList()},180));
@@ -3518,28 +3608,23 @@ function renderHome(){
   main.scrollTop=0;
 }
 
-/* ---------- initiate wizard: doc type → proposal type → checklist → meeting → declaration → details ---------- */
-/* Customer information question and discontinuation eligibility parameters —
-   carried over from the original PAC data entry forms. */
-var CI_POINTS=[
-  'The proposal, process or product involves the collection, storage or transmission of customer information.',
-  'All customer data used in this proposal is sourced through approved channels with the required customer consent in place.',
-  'Access to customer data is restricted to authorised personnel strictly on a need-to-know basis.',
-  'Customer data will be retained only for the period permitted under the Bank\u2019s data retention policy.'
-];
+/* ---------- initiate wizard: doc type → proposal type → [select meeting] → [eligibility] → details ----------
+   Meetings are scheduled standalone (Workspace → Schedule meeting, or Transactions → Manage meeting).
+   A proposal that requires a meeting links to one of the existing scheduled meetings. The customer
+   information declaration is a popup between the meeting step and the proposal details — the Yes/No
+   answer is a declaration only and is neither stored nor displayed anywhere. */
 var DC_PARAMS=[
   'The existing process is active and has completed at least one full periodic review since its implementation.',
   'All proposals and addendums linked to the process are closed and no actionable items are pending against it.',
   'The discontinuation of the process does not impact any statutory, regulatory or customer commitment of the Bank.'
 ];
 function initiateWizard(preDoc){
-  var st={doc:preDoc||null,type:null,parent:null,ci:null,ciOk:false,dc:null,mg:mtgState(),mtg:null};
+  var st={doc:preDoc||null,type:null,parent:null,mtgId:null,ciDone:false,dc:null};
   function calcSteps(){
     var s=[];
     if(!preDoc)s.push('Document type');
     s.push('Proposal type');
-    if(st.type&&meetingFor(st.doc,st.type))s.push('Checklist','Schedule meeting');
-    s.push('Declaration');
+    if(st.type&&meetingFor(st.doc,st.type))s.push('Select meeting');
     if(st.type==='discontinuation')s.push('Eligibility parameters');
     s.push('Details');
     return s;
@@ -3553,6 +3638,33 @@ function initiateWizard(preDoc){
     +'<button class="ws-btn" type="button" id="wizGo">Continue</button>',
     function(){
       var body=el('wizBody'),back=el('wizBack'),go=el('wizGo');
+      function meetingTiles(){
+        var list=upcomingMeetings();
+        if(!list.length)return '<div class="ws-mtile-empty">No upcoming meetings are scheduled yet. Schedule one to link this proposal.</div>';
+        return '<div class="ws-mtiles">'+list.map(function(m){
+          var n=linkedProps(m.id).filter(function(x){return x.status==='in-progress'}).length;
+          return '<button type="button" class="ws-mtile'+(st.mtgId===m.id?' sel':'')+'" data-mtg="'+esc(m.id)+'">'
+            +'<span class="radio"></span><span class="mt-main"><b class="mt-date">'+fmtD(m.date)+' · '+esc(m.time)+'</b>'
+            +'<span class="mt-sub">'+esc(m.venue)+'</span>'
+            +'<span class="mt-meta">'+esc(m.propGroup||'Group not set')+' · '+m.members.length+' PAC members · agenda: '+n+'</span></span>'
+            +'<span class="mt-id">'+esc(m.id)+'</span></button>';
+        }).join('')+'</div>';
+      }
+      function ciGate(){
+        function advance(){st.ciDone=true;st.step++;rerender()}
+        if(st.ciDone){advance();return}
+        stackModal('Customer information',esc(DOC_META[st.doc].label)+' — '+esc(TYPE_META[st.type].label),
+          '<p class="ws-de-q">Does the proposal process/product deal with any customer information?</p>'
+          +'<div class="ws-opt-row" style="margin-top:14px">'
+          +'<button class="ws-opt-card" type="button" data-civ="Yes"><span class="radio"></span>Yes</button>'
+          +'<button class="ws-opt-card" type="button" data-civ="No"><span class="radio"></span>No</button>'
+          +'</div>',
+          function(ov){
+            [].slice.call(ov.querySelectorAll('[data-civ]')).forEach(function(b){
+              b.addEventListener('click',function(){closeStack();advance()});
+            });
+          });
+      }
       function stepsBar(){
         return '<div class="ws-wiz-steps">'+st.steps.map(function(n,i){
           var cls=i===st.step?' cur':(i<st.step?' done':'');
@@ -3564,21 +3676,6 @@ function initiateWizard(preDoc){
           var m=DOC_META[k],mtg=meetingFor(k,'new');
           return '<button class="ws-tile" type="button" data-pick-doc="'+k+'"><span class="req'+(mtg?'':' no')+'">'+(mtg?'Meeting based':'No meeting')+'</span><span class="tic">'+IC[DOC_IC[k]]+'</span><b>'+esc(m.label)+'</b><p>'+m.desc+'</p></button>';
         }).join('')+'</div>';
-      }
-      function ciBlock(){
-        var h='<p class="ws-de-q">Does the proposal process/product deal with any customer information?</p>'
-          +'<div class="ws-opt-row">'
-          +'<button class="ws-opt-card'+(st.ci==='Yes'?' on':'')+'" type="button" data-ci="Yes"><span class="radio"></span>Yes</button>'
-          +'<button class="ws-opt-card'+(st.ci==='No'?' on':'')+'" type="button" data-ci="No"><span class="radio"></span>No</button>'
-          +'</div>';
-        if(st.ci==='Yes'){
-          h+='<div class="ws-formsec"><h3>I confirm:</h3><div class="ws-pt-list">'
-            +CI_POINTS.map(function(t,i){return '<div class="ws-pt-row"><span class="pt-num">'+(i+1)+'</span><span class="txt">'+esc(t)+'</span></div>'}).join('')
-            +'</div>'
-            +'<label class="ws-chk-final'+(st.ciOk?' on':'')+'" id="wsCiCk"><span class="cbx">'+IC.check+'</span><span class="txt"><b>I confirm that the product/process meets the above requirements and is in line with the privacy Standard of the Bank.</b></span></label>'
-            +'</div>';
-        }
-        return h;
       }
       function typeTiles(){
         return '<div class="ws-tiles">'+Object.keys(TYPE_META).map(function(k){
@@ -3664,42 +3761,30 @@ function initiateWizard(preDoc){
         if(name==='Document type'){
           body.innerHTML=stepsBar()+docTiles();
           [].slice.call(body.querySelectorAll('[data-pick-doc]')).forEach(function(b){
-            b.addEventListener('click',function(){st.doc=b.dataset.pickDoc;st.step++;rerender()});
+            b.addEventListener('click',function(){st.doc=b.dataset.pickDoc;st.type=null;st.mtgId=null;st.dc=null;st.step++;rerender()});
           });
-        }else if(name==='Declaration'){
-          body.innerHTML=stepsBar()+ciBlock();
-          [].slice.call(body.querySelectorAll('[data-ci]')).forEach(function(b){
-            b.addEventListener('click',function(){st.ci=b.dataset.ci;if(st.ci==='No')st.ciOk=false;rerender()});
-          });
-          var ck=el('wsCiCk');
-          if(ck)ck.addEventListener('click',function(){st.ciOk=!st.ciOk;rerender()});
         }else if(name==='Proposal type'){
           body.innerHTML=stepsBar()+typeTiles();
           [].slice.call(body.querySelectorAll('[data-pick-type]')).forEach(function(b){
-            b.addEventListener('click',function(){st.type=b.dataset.pickType;st.mg=mtgState();st.step++;rerender()});
-          });
-        }else if(name==='Checklist'){
-          body.innerHTML=stepsBar()+chkHTML()
-            +'<div class="ws-actions"><button type="button" class="ws-btn ghost" data-chk="no">Disagree</button><button type="button" class="ws-btn" data-chk="yes">Agree</button></div>';
-          [].slice.call(body.querySelectorAll('[data-chk]')).forEach(function(b){
             b.addEventListener('click',function(){
-              if(b.dataset.chk==='yes')st.step++;
-              else st.step=st.steps.indexOf('Proposal type');
-              rerender();
+              st.type=b.dataset.pickType;st.mtgId=null;st.dc=null;
+              if(meetingFor(st.doc,st.type)){st.step++;rerender()}
+              else ciGate();
             });
           });
-        }else if(name==='Schedule meeting'){
-          body.innerHTML=stepsBar()+mtgFormHTML(st.mg,{});
-          mtgWire(st.mg,rerender,{
-            cancel:function(){closeModal()},
-            preview:function(){stackModal('Meeting details — preview',esc(DOC_META[st.doc].label),mtgPreviewHTML(st.mg),function(ov){
-              ov.insertAdjacentHTML('beforeend','<div class="ws-modal-foot"><button class="ws-btn ghost" id="wizPvCancel">Cancel</button></div>');
-              el('wizPvCancel').addEventListener('click',closeStack);
-            })},
-            confirm:function(m){
-              st.mtg=m;st.step++;rerender();
-            }
-          },{});
+        }else if(name==='Select meeting'){
+          body.innerHTML=stepsBar()
+            +'<div class="ws-formsec"><h3>Select meeting</h3>'
+            +'<p class="ws-de-q" style="font-size:11.5px">Choose one of the existing scheduled PAC meetings for this proposal.</p>'
+            +meetingTiles()
+            +'<div class="ws-actions" style="justify-content:flex-start;margin-top:10px"><button type="button" class="ws-btn ghost sm" id="wizSchedNew">'+IC.cal+'Schedule meeting</button></div>'
+            +'</div>';
+          [].slice.call(body.querySelectorAll('[data-mtg]')).forEach(function(b){
+            b.addEventListener('click',function(){st.mtgId=b.dataset.mtg;rerender()});
+          });
+          el('wizSchedNew').addEventListener('click',function(){
+            openScheduleMeeting(function(m){st.mtgId=m.id;rerender()},true);
+          });
         }else if(name==='Eligibility parameters'){
           body.innerHTML=stepsBar()+discBlock();
           [].slice.call(body.querySelectorAll('.ws-yn-pair .ws-ynb')).forEach(function(b){
@@ -3717,10 +3802,10 @@ function initiateWizard(preDoc){
           wireStep3();renderParentCard();
           var t=el('imTitle');if(t)t.focus();
         }
-        var special=(name==='Checklist'||name==='Schedule meeting');
-        back.style.display=special?'none':(st.step===0?'none':'');
-        go.style.display=special?'none':'';
-        go.disabled=name==='Eligibility parameters'?!dcAllowed():false;
+        var special=name==='Select meeting';
+        back.style.display=st.step===0?'none':'';
+        go.style.display='';
+        go.disabled=(special&&!st.mtgId)||(name==='Eligibility parameters'&&!dcAllowed());
         go.innerHTML=name==='Details'?(st.type==='new'?'Create &amp; open':'Initiate '+esc(TYPE_META[st.type].label)):'Continue';
         el('wizModalTitle').textContent=preDoc?'Data entry — '+DOC_META[st.doc].label:'Initiate a proposal';
         el('wizModalSub').textContent='Step '+(st.step+1)+' of '+st.steps.length+' — '+name.toLowerCase()+'.';
@@ -3728,19 +3813,17 @@ function initiateWizard(preDoc){
       back.addEventListener('click',function(){if(st.step>0){st.step--;rerender()}});
       go.addEventListener('click',function(){
         var name=st.steps[st.step];
-        if(name==='Checklist'||name==='Schedule meeting')return;
         if(name==='Document type'){toast('Choose the document type first','err');return}
-        if(name==='Declaration'){
-          if(!st.ci){[].slice.call(body.querySelectorAll('[data-ci]')).forEach(function(x){x.classList.add('miss')});return}
-          if(st.ci==='Yes'&&!st.ciOk){var ck=el('wsCiCk');if(ck){ck.classList.add('miss');ck.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
-          st.step++;rerender();return;
-        }
         if(name==='Proposal type'){toast('Choose the proposal type first','err');return}
+        if(name==='Select meeting'){
+          if(!st.mtgId){toast('Select one of the existing scheduled meetings','err');return}
+          ciGate();return;
+        }
         if(name==='Eligibility parameters'){st.step++;rerender();return}
         var title=el('imTitle').value.trim();
         if(st.type!=='new'&&!st.parent){toast('Select the parent document first','err');var p=el('imParent');if(p)p.focus();return}
         if(!title){el('imTitle').classList.add('invalid');el('imTitle').focus();return}
-        var p=createProposal(st.type,title,st.parent?st.parent.id:'',st.doc,{ci:st.ci,ciOk:st.ciOk,dc:st.dc,meeting:st.mtg});
+        var p=createProposal(st.type,title,st.parent?st.parent.id:'',st.doc,{mtgId:st.mtgId,dc:st.dc});
         closeModal();
         openProposal(p.id);
         toast(st.type==='new'?'Document '+p.num+' created at '+p.ver:'Registered as '+p.num+' · '+p.ver);
@@ -3753,15 +3836,15 @@ function createProposal(type,title,parentKey,doc,extra){
   var num,ver,parent=null;
   if(type==='new'){wsSeq++;num=DOC_META[doc].prefix+'/2026/0'+wsSeq;ver='v1'}
   else{parent=pById(parentKey);num=parent.num;ver=nextVersionFor(type,parent)}
-  var mtg=extra&&extra.meeting?extra.meeting:null;
+  var mtg=extra&&extra.mtgId?mtgById(extra.mtgId):null;
   var na=meetingFor(doc,type)?[]:(type==='addendum'?[0]:[0,4]);
   var p={id:num+'|'+ver,num:num,ver:ver,doc:doc,title:title,type:type,owner:'Mani Kiran',scheduler:'Mani Kiran',
-    uploadAccess:mtg&&mtg.upAcc?mtg.upAcc.slice():['Vikram Rao'],meeting:mtg,
+    mtgId:mtg?mtg.id:null,uploadAccess:mtg?namesOf(mtg.upAcc):['Vikram Rao'],
     teamLeader:'—',groupHead:'—',supportGroups:[],product:'',summary:'',keywords:[],ecMode:'E-circular only',ecDate:'2027-01-15',
     comments:[],versions:[],reviewNotes:[],val:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},fval:{tl:false,tlBy:'',tlAt:'',gh:false,ghBy:'',ghAt:''},
     decision:null,finalFile:null,ormg:{ok:false,by:'',at:''},icofr:{ok:false,by:'',at:''},ec:'',closedOn:'',
     status:'in-progress',stage:na.indexOf(0)>-1?1:(mtg?1:0),na:na,created:DEMO_DATE,last:'Just now',link:parent?parent.num:'',
-    ci:extra&&extra.ci?extra.ci:'',ciOk:!!(extra&&extra.ciOk),dc:extra&&extra.dc?extra.dc.slice():null};
+    dc:extra&&extra.dc?extra.dc.slice():null};
   DATA.unshift(p);
   return p;
 }
@@ -3788,7 +3871,8 @@ function renderDetail(){
   main.scrollTop=0;
 }
 function detailHTML(p){
-  var meetingLine=p.meeting?('Meeting '+fmtD(p.meeting.date)+' · '+p.meeting.time+' · '+p.meeting.venue):(meetingFor(p.doc,p.type)?'Meeting not scheduled':'No meeting for this document type');
+  var mp=meetingOf(p);
+  var meetingLine=mp?('Meeting '+fmtD(mp.date)+' · '+mp.time+' · '+mp.venue):(meetingFor(p.doc,p.type)?'Meeting not linked':'No meeting for this document type');
   return '<div class="page-wrap ws-wrap">'
     +'<div class="ws-crumb"><button type="button" data-nav="ws-home">Proposal Workspace</button><i>›</i><b>'+esc(p.num)+' · '+esc(p.ver)+'</b></div>'
     +'<div class="ws-detail-head"><div class="ws-chips-row">'+typeChip(p)+' '+verBadge(p)+' '+statusChip(p)
@@ -3902,6 +3986,17 @@ function bindPanel(p,i,st){
 }
 
 /* ---------- modal / toast ---------- */
+/* Manage meeting shortcut — jumps to Transactions → Manage meeting (bound once, works from any view) */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-mgnav]');
+  if(!b)return;
+  var t=document.querySelector('.nav-tab[data-tab="transaction"]');
+  if(t)t.click();
+  setTimeout(function(){
+    var s=document.querySelector('.float-tab[data-sub="manage-meeting"]');
+    if(s)s.click();
+  },280);
+});
 function modal(title,sub,body,foot,onMount){
   var ov=document.createElement('div');ov.className='ws-modal-ov';ov.id='wsModalOv';
   ov.innerHTML='<div class="ws-modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'
@@ -3919,6 +4014,8 @@ function toast(msg,type){
   t.className='ws-toast'+(type==='err'?' err':'');
   t.innerHTML=(type==='err'?IC.alert:IC.check)+'<span>'+esc(msg)+'</span>';
   document.body.appendChild(t);
+  var n=document.querySelectorAll('.ws-toast:not(.out)').length-1;
+  if(n>0)t.style.bottom=(26+n*46)+'px';
   setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove()},320)},2800);
 }
 
@@ -3947,18 +4044,22 @@ function meetingCard(m){
 }
 function stSchedule(p,st){
   if(st==='na')return naNotice(naStage0Text(p));
-  if(st==='locked')return lockedNotice('Schedule meeting is locked.','No meeting has been scheduled for this proposal yet.')+lockedPreview(0,p);
-  var m=p.meeting;
+  var m=meetingOf(p);
+  if(st==='locked'){
+    if(m)return meetingCard(m)+notice('neutral',IC.lock,'This stage is complete — the meeting is linked. Changes are managed in <b>Transactions → Manage meeting</b>.');
+    return lockedNotice('Schedule meeting is locked.','The proposal is not linked to a scheduled meeting yet.')+lockedPreview(0,p);
+  }
   if(!m){
     if(st==='active'){
-      return '<div class="ws-formsec"><h3>Meeting details</h3>'
-        +'<div class="ws-empty" style="padding:16px;border:1px dashed #E3E8EC;border-radius:9px">No meeting scheduled for this proposal yet.</div>'
-        +'<div class="ws-actions"><button class="ws-btn" data-act="schedule-meeting">'+IC.cal+'Schedule meeting</button></div></div>';
+      return '<div class="ws-formsec"><h3>Link to a scheduled meeting</h3>'
+        +'<div class="ws-empty" style="padding:16px;border:1px dashed #E3E8EC;border-radius:9px">This proposal is not linked to a meeting yet. Select one of the existing scheduled PAC meetings.</div>'
+        +'<div class="ws-actions"><button class="ws-btn" data-act="link-meeting">'+IC.cal+'Link to meeting</button></div></div>';
     }
-    return notice('neutral',IC.cal,'No meeting scheduled for this proposal.');
+    return notice('neutral',IC.cal,'No meeting linked to this proposal.');
   }
   var h=meetingCard(m)
-    +'<div class="ws-formsec"><h3>Upload access members</h3><div class="ws-people">'+(p.uploadAccess.length?p.uploadAccess.map(function(n){return '<span class="ws-person">'+IC.user+esc(n)+'</span>'}).join(''):'<span style="font-size:11px;color:#8A959E;font-weight:600">None added</span>')+'</div></div>';
+    +'<div class="ws-formsec"><h3>Upload access members</h3><div class="ws-people">'+(p.uploadAccess.length?p.uploadAccess.map(function(n){return '<span class="ws-person">'+IC.user+esc(n)+'</span>'}).join(''):'<span style="font-size:11px;color:#8A959E;font-weight:600">None added</span>')+'</div></div>'
+    +notice('neutral',IC.info,'Meeting changes — edit, reschedule, shift or delete — are handled in <b>Transactions → Manage meeting</b>.');
   if(m.held)h+=notice('success',IC.check,'Meeting held on '+esc(m.heldOn)+'. Decision can now be marked by the PAC Secretariat.');
   return h;
 }
@@ -4001,9 +4102,10 @@ function dataForm(p,mode){
   return html+'<div class="ws-actions"><button class="ws-btn" data-act="submit-data">'+IC.check+'Submit for discussion</button><button class="ws-btn ghost" data-act="save-draft">Save draft</button></div>';
 }
 function stData(p,st){
-  if(st==='locked')return lockedNotice('Data entry is locked.','It opens once the meeting is scheduled.')+lockedPreview(1,p);
+  if(st==='locked')return lockedNotice('Data entry is locked.','It opens once the proposal is linked to a scheduled meeting.')+lockedPreview(1,p);
   if(st==='complete'){
-    var canReopen=p.meeting&&future(p.meeting.date);
+    var mp=meetingOf(p);
+    var canReopen=mp&&future(mp.date);
     if(WS.permEdit&&canReopen)return dataForm(p,'permitted');
     var html='<div class="ws-rogrid">'
       +ro('Proposal title',esc(p.title))
@@ -4017,8 +4119,8 @@ function stData(p,st){
       +ro('E-circular',esc(p.ecMode)+' · effective '+fmtD(p.ecDate))
       +'</div>';
     if(canReopen)html+='<div class="ws-actions"><button class="ws-btn soft sm" data-act="edit-permitted">'+IC.edit+'Edit permitted fields</button><span style="font-size:10px;color:#8A959E;font-weight:600">Summary and keywords stay editable until the meeting date.</span></div>';
-    else if(p.meeting&&future(p.meeting.date))html+=notice('neutral',IC.info,'Data entry is complete. Summary and keywords stay editable until the meeting date.');
-    else html+=notice('neutral',IC.lock,'Data entry is complete. The edit window closed on '+fmtD(p.meeting?p.meeting.date:'')+'.');
+    else if(canReopen)html+=notice('neutral',IC.info,'Data entry is complete. Summary and keywords stay editable until the meeting date.');
+    else html+=notice('neutral',IC.lock,'Data entry is complete. The edit window closed on '+fmtD(mp?mp.date:'')+'.');
     return html;
   }
   return dataForm(p,'edit');
@@ -4164,7 +4266,8 @@ function actApprove(final,who){
   if(v.tl&&v.gh){
     if(final){p.stage=8;WS.stage=8;toast('Final file validated — ORMG and ICOFR trays opened')}
     else{
-      p.stage=p.na.indexOf(4)>-1?5:((p.meeting&&p.meeting.held)?5:4);
+      var mmv=meetingOf(p);
+      p.stage=p.na.indexOf(4)>-1?5:((mmv&&mmv.held)?5:4);
       WS.stage=p.stage;
       toast('Revised file validated — '+(p.stage===5?'Decision stage unlocked':'Meeting stage unlocked'));
     }
@@ -4204,8 +4307,8 @@ function actReturn(final,who){
 function stMeeting(p,st){
   if(st==='locked')return lockedNotice('Meeting stage is locked.','It opens after the revised file is validated.')+lockedPreview(4,p);
   if(st==='na')return naNotice('No meeting is required for this proposal type.');
-  if(!p.meeting)return notice('neutral',IC.cal,'No meeting scheduled for this proposal.');
-  var m=p.meeting;
+  var m=meetingOf(p);
+  if(!m)return notice('neutral',IC.cal,'No meeting linked to this proposal.');
   var html=notice('info',IC.info,'Meetings are conducted outside PAC. This stage is for reference only — the decision is marked by the PAC Secretariat after the meeting.')
     +meetingCard(m);
   if(m.held)html+=notice('success',IC.check,'Meeting held on '+esc(m.heldOn)+'. Decision can now be marked.');
@@ -4217,8 +4320,8 @@ function stMeeting(p,st){
   return html;
 }
 function actMarkHeld(){
-  var p=pById(WS.cur);if(!p||!p.meeting||p.meeting.held)return;
-  p.meeting.held=true;p.meeting.heldOn=DEMO_DATE;
+  var p=pById(WS.cur),m=meetingOf(p);if(!p||!m||m.held)return;
+  m.held=true;m.heldOn=DEMO_DATE;
   if(p.stage===4){p.stage=5;WS.stage=5}
   toast('Meeting marked as held — Decision stage unlocked');
   renderDetail();
@@ -4231,7 +4334,7 @@ function stDecision(p,st){
   }
   if(!p.decision){
     return notice('info',IC.flag,'Decision is marked by the PAC Secretariat after '+(p.na.indexOf(4)>-1?'revised file validation':'the meeting')+'.')
-      +(p.meeting?'<div class="ws-file">'+IC.cal+'<span>Meeting reference</span><span class="meta">'+fmtD(p.meeting.date)+' · '+esc(p.meeting.venue)+'</span></div>':'')
+      +(function(){var mm=meetingOf(p);return mm?'<div class="ws-file">'+IC.cal+'<span>Meeting reference</span><span class="meta">'+fmtD(mm.date)+' · '+esc(mm.venue)+'</span></div>':''})()
       +(st==='active'?'<div class="ws-actions"><button class="ws-btn" data-act="mark-decision">'+IC.flag+'Mark decision — PAC Secretariat</button></div>':notice('neutral',IC.clock,'Waiting for the meeting to be held.'));
   }
   var d=p.decision,cls=d.outcome==='Rejected'?'danger':(d.outcome==='Deferred'?'warn':(d.outcome==='Approved'?'success':'warn'));
@@ -4292,12 +4395,12 @@ function stFinalNote(p,st){
     +'<span style="font-size:9.5px;color:#8A959E;font-weight:600">Uploaded by the proposal owner ('+esc(p.owner)+').</span></div></div>';
   html+='<div class="ws-formsec"><h3>E-circular details</h3><div class="ws-grid">'
     +field('E-circular subject <i>*</i>','<input id="wsFSubject" placeholder="Subject line for the e-circular">')
-    +field('Effective date <i>*</i>','<input id="wsFEff" type="date" value="'+(p.meeting?p.meeting.date:'2026-12-11')+'">')
+    +field('Effective date <i>*</i>','<input id="wsFEff" type="date" value="'+(meetingOf(p)?meetingOf(p).date:'2026-12-11')+'">')
     +field('Validity','<select><option>6 months</option><option selected>12 months</option><option>24 months</option></select>')
     +'</div></div>';
   html+='<div class="ws-formsec"><h3>E-circular number — group-code / date / cir.No.</h3><div class="ws-grid">'
     +field('Group <i>*</i>','<select id="wsEcGrp">'+EC_GROUPS.map(function(G,i){return '<option value="'+i+'">'+esc(G.g+' — '+G.nm+' ('+G.code+')')+'</option>'}).join('')+'</select>')
-    +field('E-circular date <i>*</i>','<input id="wsEcDate" type="date" value="'+(p.meeting?p.meeting.date:'2026-12-11')+'">')
+    +field('E-circular date <i>*</i>','<input id="wsEcDate" type="date" value="'+(meetingOf(p)?meetingOf(p).date:'2026-12-11')+'">')
     +field('Circular number <i>*</i>','<input id="wsEcNo" type="number" min="1" value="'+nextCirNo()+'">')
     +'</div><div class="ws-ecprev" id="wsEcPrev"></div></div>';
   html+='<div class="ws-actions"><button class="ws-btn" data-act="submit-final">'+IC.check+'Upload &amp; submit for validation</button></div>';
@@ -4358,7 +4461,7 @@ function actOrm(kind){
 /* ---------- action router ---------- */
 function doAction(act,b,p,i,st){
   switch(act){
-    case 'schedule-meeting':return openMtgFlow(p);
+    case 'link-meeting':return openLinkMeeting(p);
     case 'edit-permitted':WS.permEdit=true;return renderPanel();
     case 'cancel-edit':WS.permEdit=false;return renderPanel();
     case 'save-permitted':return actPermSave();
@@ -4387,25 +4490,27 @@ function doAction(act,b,p,i,st){
 }
 
 /* ===== Meeting scheduling engine =====
-   Shared by: the initiation wizard (after the "please ensure" checklist),
-   the Schedule meeting stage panel (proposals still unscheduled) and the
-   Manage meeting sub-tab in Transactions (edit / reschedule / delete).
-   Venues are fetched from the Venue master and the proposing group from the
-   Group master of the existing app. 2nd and 4th Saturdays and all Sundays
-   are not available; slot timings are 9:30 am–1:00 pm and 2:00 pm–5:00 pm. */
+   Meetings are standalone objects (MEETINGS in ws_a.js) — proposals link to
+   them by mtgId. This engine serves: the standalone Schedule meeting flow
+   (Workspace / Manage meeting), the Link-to-meeting picker for unscheduled
+   proposals and the Manage meeting sub-tab in Transactions (edit /
+   reschedule / shift / delete). Venues come from the Venue master and the
+   proposing group from the Group master. 2nd and 4th Saturdays and all
+   Sundays are not available; the available time for scheduling is
+   9:30 am–1:00 pm and 2:00 pm–5:00 pm (no fixed slots). */
 var EMP_DIR=[
-  {id:'E10021',name:'Anita Desai',desig:'General Manager',grp:'A',mtype:'Mandated'},
-  {id:'E10045',name:'Vikram Rao',desig:'Senior Manager — Credit Administration',grp:'A',mtype:'Mandated'},
-  {id:'E10073',name:'Sneha Iyer',desig:'Manager — Retail Banking',grp:'A',mtype:'Mandated'},
-  {id:'E10108',name:'Kavitha Nair',desig:'Deputy General Manager — Risk & Compliance',grp:'B',mtype:'Mandated'},
-  {id:'E10134',name:'Rohit Shetty',desig:'Manager — Operations',grp:'B',mtype:'Mandated'},
-  {id:'E10156',name:'Meera Krishnan',desig:'Senior Manager — Legal',grp:'B',mtype:'Mandated'},
-  {id:'E10189',name:'Prakash Rao',desig:'Chief Manager — IT Governance',grp:'C',mtype:'Mandated'},
-  {id:'E10202',name:'Ravi Menon',desig:'Manager — Procurement',grp:'C',mtype:'Invited'},
-  {id:'E10237',name:'Priya Shah',desig:'Manager — Risk & Compliance',grp:'B',mtype:'Invited'},
-  {id:'E10258',name:'Arjun Nair',desig:'Assistant Manager — Operations',grp:'A',mtype:'Invited'},
-  {id:'E10283',name:'Divya Menon',desig:'Manager — Transaction Banking',grp:'A',mtype:'Invited'},
-  {id:'E10311',name:'Aditya Kulkarni',desig:'Manager — Legal',grp:'B',mtype:'Invited'}
+  {id:'10021',name:'Anita Desai',desig:'General Manager',grp:'A',mtype:'Mandated'},
+  {id:'10045',name:'Vikram Rao',desig:'Senior Manager — Credit Administration',grp:'A',mtype:'Mandated'},
+  {id:'10073',name:'Sneha Iyer',desig:'Manager — Retail Banking',grp:'A',mtype:'Mandated'},
+  {id:'10108',name:'Kavitha Nair',desig:'Deputy General Manager — Risk & Compliance',grp:'B',mtype:'Mandated'},
+  {id:'10134',name:'Rohit Shetty',desig:'Manager — Operations',grp:'B',mtype:'Mandated'},
+  {id:'10156',name:'Meera Krishnan',desig:'Senior Manager — Legal',grp:'B',mtype:'Mandated'},
+  {id:'10189',name:'Prakash Rao',desig:'Chief Manager — IT Governance',grp:'C',mtype:'Mandated'},
+  {id:'10202',name:'Ravi Menon',desig:'Manager — Procurement',grp:'C',mtype:'Invited'},
+  {id:'10237',name:'Priya Shah',desig:'Manager — Risk & Compliance',grp:'B',mtype:'Invited'},
+  {id:'10258',name:'Arjun Nair',desig:'Assistant Manager — Operations',grp:'A',mtype:'Invited'},
+  {id:'10283',name:'Divya Menon',desig:'Manager — Transaction Banking',grp:'A',mtype:'Invited'},
+  {id:'10311',name:'Aditya Kulkarni',desig:'Manager — Legal',grp:'B',mtype:'Invited'}
 ];
 function empById(id){
   var k=String(id||'').trim().toUpperCase();
@@ -4423,10 +4528,25 @@ var M_GROUPS=[
   {k:'B',l:'Group B (Operational)'},
   {k:'C',l:'Group C (ITG)'}
 ];
-var SESSIONS={
-  A:{min:570,max:780,label:'9:30 am – 1:00 pm',sh:[9,10,11,12],eh:[9,10,11,12,13]},
-  B:{min:840,max:1020,label:'2:00 pm – 5:00 pm',sh:[14,15,16],eh:[14,15,16,17]}
-};
+var MTG_WINDOWS=[
+  {min:570,max:780,label:'9:30 am – 1:00 pm'},
+  {min:840,max:1020,label:'2:00 pm – 5:00 pm'}
+];
+function winIdxOf(t){
+  for(var i=0;i<MTG_WINDOWS.length;i++){if(t>=MTG_WINDOWS[i].min&&t<=MTG_WINDOWS[i].max)return i}
+  return -1;
+}
+function startOpts(){
+  var out=[];
+  MTG_WINDOWS.forEach(function(w){for(var t=w.min;t<=w.max-15;t+=15)out.push(t)});
+  return out;
+}
+function endOpts(start){
+  var wi=winIdxOf(start);if(wi<0)return[];
+  var out=[];
+  for(var t=start+15;t<=MTG_WINDOWS[wi].max;t+=15)out.push(t);
+  return out;
+}
 var M_MIN=[0,15,30,45];
 var M_MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function hm(v){
@@ -4438,17 +4558,16 @@ function parseHM(s){var m=/^(\d{1,2}):(\d{2})/.exec(String(s||''));return m?(+m[
 function parseDur(s){var m=/(\d+)/.exec(String(s||''));return m?+m[1]:60}
 function isoOf(y,mo,d){return y+'-'+('0'+(mo+1)).slice(-2)+'-'+('0'+d).slice(-2)}
 function mtgState(){
-  return {y:2026,mo:11,mday:'',sess:'A',sh:9,sm:30,eh:11,em:0,venue:'',
+  return {y:2026,mo:11,mday:'',start:570,end:660,venue:'',
     members:[],reqAt:[],upAcc:[],propGroup:'',quorumOk:false,rawReq:'',rawUp:''};
 }
 function mtgFill(st,m){
   st.mday=m.date||'';
   var a=m.start!=null?m.start:parseHM(m.time);
   var e=m.end!=null?m.end:(a!=null?a+parseDur(m.duration):null);
-  if(a==null){a=570;e=660}
-  if(e==null)e=a+90;
-  st.sess=(a>=SESSIONS.B.min)?'B':'A';
-  st.sh=Math.floor(a/60);st.sm=a%60;st.eh=Math.floor(e/60);st.em=e%60;
+  if(a==null||winIdxOf(a)<0)a=570;
+  if(e==null||e<=a||winIdxOf(e)!==winIdxOf(a))e=Math.min(a+90,MTG_WINDOWS[winIdxOf(a)].max);
+  st.start=a;st.end=e;
   st.venue=m.venue||'';
   st.members=(m.members||[]).map(function(x){return{id:x.id,name:x.name,desig:x.desig,mtype:x.mtype,grp:x.grp,tc:!!x.tc}});
   st.reqAt=(m.reqAt||[]).slice();
@@ -4456,27 +4575,18 @@ function mtgFill(st,m){
   st.propGroup=m.propGroup||'';
   st.quorumOk=!!m.quorumOk;
 }
-function mgKey(m){return m.date+'|'+(m.start!=null?m.start:parseHM(m.time))+'|'+m.venue}
-function bookedRanges(dstr,exKey){
+function bookedRanges(dstr,exId){
   var out=[];
-  DATA.forEach(function(p){
-    var m=p.meeting;if(!m||m.date!==dstr)return;
-    var k=mgKey(m);if(exKey&&k===exKey)return;
-    var s=m.start!=null?m.start:parseHM(m.time);
-    if(s==null)return;
-    var e=m.end!=null?m.end:s+parseDur(m.duration);
-    out.push({start:s,end:e,venue:m.venue,props:1,key:k});
+  MEETINGS.forEach(function(m){
+    if(m.date!==dstr)return;
+    if(exId&&m.id===exId)return;
+    out.push({start:m.start,end:m.end,venue:m.venue,props:linkedProps(m.id).length,key:m.id});
   });
-  for(var i=out.length-1;i>0;i--){
-    for(var j=0;j<i;j++){
-      if(out[j]&&out[i]&&out[j].key===out[i].key){out[j].props++;out.splice(i,1)}
-    }
-  }
   return out;
 }
-function slotConflict(dstr,start,end,venue,exKey){
+function slotConflict(dstr,start,end,venue,exId){
   var hit=null;
-  bookedRanges(dstr,exKey).forEach(function(b){
+  bookedRanges(dstr,exId).forEach(function(b){
     if(hit)return;
     if(b.venue===venue&&start<b.end&&b.start<end)hit=b;
   });
@@ -4484,7 +4594,7 @@ function slotConflict(dstr,start,end,venue,exKey){
 }
 function dayBookingCount(dstr){
   var n=0;
-  DATA.forEach(function(p){if(p.meeting&&p.meeting.date===dstr)n++});
+  MEETINGS.forEach(function(m){if(m.date===dstr)n++});
   return n;
 }
 function isOffDay(y,mo,d){
@@ -4526,7 +4636,7 @@ function bookedListHTML(st){
   var bl=bookedRanges(st.mday,null);
   if(!bl.length)return '<div class="ws-slotfree"><span class="ok">'+IC.check+'</span>No meetings scheduled on '+fmtD(st.mday)+' — all slots free.</div>';
   return '<div class="ws-booklist">'+bl.map(function(b){
-    return '<div class="ws-book-it"><span class="bmark"></span><b>'+hm(b.start)+' – '+hm(b.end)+'</b><span>'+esc(b.venue)+'</span><span class="n">'+b.props+' proposal'+(b.props>1?'s':'')+'</span></div>';
+    return '<div class="ws-book-it"><span class="bmark"></span><b>'+hm(b.start)+' – '+hm(b.end)+'</b><span>'+esc(b.venue)+'</span><span class="n">'+(b.props?b.props+' linked proposal'+(b.props>1?'s':''):'No linked proposals')+'</span></div>';
   }).join('')+'</div>';
 }
 function selHTML(id,opts,val,fmt){
@@ -4536,30 +4646,22 @@ function selHTML(id,opts,val,fmt){
   }).join('')+'</select>';
 }
 function slotPanelHTML(st){
-  var s=SESSIONS[st.sess];
-  var h='<div class="ws-sess-row">'
-    +['A','B'].map(function(k){
-      var on=st.sess===k;
-      return '<button type="button" class="ws-sess'+(on?' on':'')+'" data-msess="'+k+'"><span class="radio"></span><b>Slot '+k+'</b><span>'+SESSIONS[k].label+'</span></button>';
-    }).join('')+'</div>';
-  h+='<div class="ws-slot-grid">'
-    +'<label class="ws-field"><span>Start time — hours <i>*</i></span>'+selHTML('mtgSh',s.sh,st.sh,hourLabel)+'</label>'
-    +'<label class="ws-field"><span>Start time — minutes <i>*</i></span>'+selHTML('mtgSm',M_MIN,st.sm,function(v){return ('0'+v).slice(-2)+' min'})+'</label>'
-    +'<label class="ws-field"><span>End time — hours <i>*</i></span>'+selHTML('mtgEh',s.eh,st.eh,hourLabel)+'</label>'
-    +'<label class="ws-field"><span>End time — minutes <i>*</i></span>'+selHTML('mtgEm',M_MIN,st.em,function(v){return ('0'+v).slice(-2)+' min'})+'</label>'
+  var h='<div class="ws-win-note">'+IC.clock+'<span>Available time for scheduling — 9:30 am – 1:00 pm and 2:00 pm – 5:00 pm. A meeting must start and end within one of the two windows.</span></div>';
+  h+='<div class="ws-slot-grid ws-slot-grid2">'
+    +'<label class="ws-field"><span>Start time <i>*</i></span>'+selHTML('mtgStart',startOpts(),st.start,hm)+'</label>'
+    +'<label class="ws-field"><span>End time <i>*</i></span>'+selHTML('mtgEnd',endOpts(st.start),st.end,hm)+'</label>'
     +'</div>';
-  var venueSel='<label class="ws-field" style="max-width:420px"><span>Venue <i>*</i></span><select id="mtgVenue"><option value="">Select venue (from Venue master)</option>'
+  h+='<label class="ws-field" style="max-width:420px"><span>Venue <i>*</i></span><select id="mtgVenue"><option value="">Select venue (from Venue master)</option>'
     +VENUE_LIST.map(function(v){return '<option'+(st.venue===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select></label>';
-  h+=venueSel;
   var avail='';
   if(st.mday&&st.venue){
-    var start=st.sh*60+st.sm,end=st.eh*60+st.em;
-    if(start>=s.min&&end<=s.max&&start<end){
-      var cf=slotConflict(st.mday,start,end,st.venue,null);
+    var wi=winIdxOf(st.start);
+    if(wi<0||winIdxOf(st.end)!==wi||st.end<=st.start){
+      avail='<span class="ws-avail no">'+IC.alert+'Time must be within 9:30 am – 1:00 pm or 2:00 pm – 5:00 pm</span>';
+    }else{
+      var cf=slotConflict(st.mday,st.start,st.end,st.venue,null);
       avail=cf?'<span class="ws-avail no">'+IC.alert+'Not available — '+esc(cf.venue)+' booked '+hm(cf.start)+' – '+hm(cf.end)+' on this date</span>'
         :'<span class="ws-avail ok">'+IC.check+'Available</span>';
-    }else{
-      avail='<span class="ws-avail no">'+IC.alert+'Time must be within '+esc(s.label)+'</span>';
     }
   }
   if(avail)h+='<div class="ws-avail-row">'+avail+'</div>';
@@ -4580,7 +4682,7 @@ function memberTableHTML(st){
 function memberSectionHTML(st){
   var h='<div class="ws-formsec"><h3>PAC members</h3>'
     +'<div class="ws-mrow">'
-    +'<label class="ws-field"><span>Employee ID <i>*</i></span><input id="mtgAddId" type="text" list="mtgDl" autocomplete="off" placeholder="e.g. E10021"><datalist id="mtgDl">'+EMP_DIR.map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+'</option>'}).join('')+'</datalist></label>'
+    +'<label class="ws-field"><span>Employee ID <i>*</i></span><input id="mtgAddId" type="text" inputmode="numeric" list="mtgDl" autocomplete="off" placeholder="e.g. 10021"><datalist id="mtgDl">'+EMP_DIR.map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+'</option>'}).join('')+'</datalist></label>'
     +'<label class="ws-field"><span>Group <i>*</i></span><select id="mtgAddGrp">'+M_GROUPS.map(function(g){return '<option value="'+g.k+'">'+esc(g.l)+'</option>'}).join('')+'</select></label>'
     +'<div class="ws-field"><span>Tele / Video conference</span><div class="ws-yn-pair">'
     +'<button type="button" class="ws-ynb on" id="mtgAddTcY">Yes</button><button type="button" class="ws-ynb" id="mtgAddTcN">No</button>'
@@ -4608,7 +4710,7 @@ function chipBoxHTML(st,kind){
       return '<span class="ws-chip"><b>'+esc(id)+'</b>'+(e?' · '+esc(e.name):'')+'<button type="button" data-rm="'+kind+'|'+i+'">'+IC.x+'</button></span>';
     }).join(''):'<span class="ws-chips-empty">Type employee IDs — a comma separates each entry automatically</span>')
     +'</div>'
-    +'<input id="'+iid+'" type="text" autocomplete="off" placeholder="e.g. E10045, E10134" value="'+esc(kind==='req'?st.rawReq:st.rawUp)+'">'
+    +'<input id="'+iid+'" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 10045, 10134" value="'+esc(kind==='req'?st.rawReq:st.rawUp)+'">'
     +'</div></div>';
   return h;
 }
@@ -4625,8 +4727,8 @@ function mtgFormHTML(st,opts){
   opts=opts||{};
   var h='';
   if(!opts.compact){
-    h+='<div class="ws-formsec"><h3>Meeting date &amp; slot</h3>'+calHTML(st)
-      +(st.mday?'<div class="ws-daybook"><h4>'+fmtD(st.mday)+'</h4>'+bookedListHTML(st)+slotPanelHTML(st)+'</div>':'<div class="ws-daybook-empty">Select a date on the calendar to pick the time slot and venue.</div>')+'</div>';
+    h+='<div class="ws-formsec"><h3>Meeting date &amp; time</h3>'+calHTML(st)
+      +(st.mday?'<div class="ws-daybook"><h4>'+fmtD(st.mday)+'</h4>'+bookedListHTML(st)+slotPanelHTML(st)+'</div>':'<div class="ws-daybook-empty">Select a date on the calendar to pick the time and venue.</div>')+'</div>';
     h+=memberSectionHTML(st);
     h+='<div class="ws-formsec"><h3>Group proposing the note <i>*</i></h3>'
       +'<label class="ws-field" style="max-width:420px"><span>Group (from Group master) <i>*</i></span><select id="mtgPropGrp"><option value="">Select group</option>'
@@ -4642,8 +4744,8 @@ function mtgFormHTML(st,opts){
       +'<button type="button" class="ws-btn" data-mact="confirm">Confirm and submit</button>'
       +'</div>';
   }else{
-    h+='<div class="ws-formsec"><h3>Meeting date &amp; slot</h3>'+calHTML(st)
-      +(st.mday?'<div class="ws-daybook"><h4>'+fmtD(st.mday)+'</h4>'+bookedListHTML(st)+slotPanelHTML(st)+'</div>':'<div class="ws-daybook-empty">Select a date on the calendar to pick the time slot and venue.</div>')+'</div>'
+    h+='<div class="ws-formsec"><h3>Meeting date &amp; time</h3>'+calHTML(st)
+      +(st.mday?'<div class="ws-daybook"><h4>'+fmtD(st.mday)+'</h4>'+bookedListHTML(st)+slotPanelHTML(st)+'</div>':'<div class="ws-daybook-empty">Select a date on the calendar to pick the time and venue.</div>')+'</div>'
       +'<label class="ws-field"><span>Reason <i>*</i></span><select id="mtgReason">'+REASONS.map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</select></label>'
       +'<div class="ws-actions ws-mtg-actions">'
       +'<button type="button" class="ws-btn ghost" data-mact="cancel">Cancel</button>'
@@ -4652,13 +4754,13 @@ function mtgFormHTML(st,opts){
   }
   return h;
 }
-function mtgValidate(st,full,exKey){
+function mtgValidate(st,full,exId){
   if(!st.mday)return 'Select the meeting date on the calendar';
-  var s=SESSIONS[st.sess];
-  var start=st.sh*60+st.sm,end=st.eh*60+st.em;
-  if(!(start>=s.min&&end<=s.max&&start<end))return 'Time slot must be within '+s.label+' with a valid start and end time';
+  var wi=winIdxOf(st.start);
+  if(wi<0||winIdxOf(st.end)!==wi||st.end<=st.start)return 'Time must be within 9:30 am – 1:00 pm or 2:00 pm – 5:00 pm with a valid start and end time';
   if(!st.venue)return 'Select the venue';
-  var cf=slotConflict(st.mday,start,end,st.venue,exKey||null);
+  var cf=slotConflict(st.mday,st.start,st.end,st.venue,exId||null);
+  if(cf)return 'Venue is already booked '+hm(cf.start)+' – '+hm(cf.end)+' on this date';
   if(full){
     if(!st.members.length)return 'Add at least one PAC member';
     for(var i=0;i<M_GROUPS.length;i++){
@@ -4673,8 +4775,7 @@ function mtgValidate(st,full,exKey){
   return '';
 }
 function mtgBuild(st){
-  var s=SESSIONS[st.sess];
-  var start=st.sh*60+st.sm,end=st.eh*60+st.em;
+  var start=st.start,end=st.end;
   var tc=st.members.filter(function(m){return m.tc}).length;
   var mode=st.members.length&&tc===st.members.length?'Video conference (Tele/VC)':(tc===0?'In-person':'Hybrid');
   return {date:st.mday,start:start,end:end,time:hm(start)+' – '+hm(end),duration:(end-start)+' min',
@@ -4687,7 +4788,7 @@ function mtgPreviewHTML(st){
   var m=mtgBuild(st);
   var h='<div class="ws-rogrid">'
     +ro('Meeting date',fmtD(m.date))
-    +ro('Time slot',esc(m.time)+' <span style="color:#8A959E">('+esc(SESSIONS[st.sess].label)+')</span>')
+    +ro('Time slot',esc(m.time))
     +ro('Duration',esc(m.duration))
     +ro('Venue',esc(m.venue))
     +ro('Meeting mode',esc(m.mode))
@@ -4704,7 +4805,8 @@ function mtgPreviewHTML(st){
   return h;
 }
 function stackModal(title,sub,body,onMount){
-  var ov=document.createElement('div');ov.className='ws-modal-ov ws-ov2';ov.id='wsOv2';
+  var n=document.querySelectorAll('.ws-modal-ov').length;
+  var ov=document.createElement('div');ov.className='ws-modal-ov';ov.id='wsOv'+(n+1);ov.style.zIndex=121+n*10;
   ov.innerHTML='<div class="ws-modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'
     +'<div class="ws-modal-head"><div><h3>'+esc(title)+'</h3><p>'+esc(sub||'')+'</p></div><button class="ws-modal-x" type="button" aria-label="Close">'+IC.x+'</button></div>'
     +'<div class="ws-modal-body">'+body+'</div></div>';
@@ -4713,7 +4815,7 @@ function stackModal(title,sub,body,onMount){
   ov.querySelector('.ws-modal-x').addEventListener('click',closeStack);
   if(onMount)onMount(ov);
 }
-function closeStack(){var o=el('wsOv2');if(o)o.remove()}
+function closeStack(){var ovs=document.querySelectorAll('.ws-modal-ov');if(ovs.length)ovs[ovs.length-1].remove()}
 function mtgWire(st,redraw,acts,opts){
   opts=opts||{};
   [].slice.call(document.querySelectorAll('[data-mcal]')).forEach(function(b){
@@ -4730,17 +4832,15 @@ function mtgWire(st,redraw,acts,opts){
       redraw();
     });
   });
-  [].slice.call(document.querySelectorAll('[data-msess]')).forEach(function(b){
-    b.addEventListener('click',function(){
-      st.sess=b.dataset.msess;
-      if(st.sess==='A'){st.sh=9;st.sm=30;st.eh=11;st.em=0}
-      else{st.sh=14;st.sm=0;st.eh=15;st.em=30}
-      redraw();
-    });
+  var stEl=el('mtgStart');
+  if(stEl)stEl.addEventListener('change',function(){
+    st.start=+stEl.value;
+    var eo=endOpts(st.start);
+    if(eo.indexOf(st.end)<0)st.end=eo.length?Math.min(st.start+90,eo[eo.length-1]):st.start+15;
+    redraw();
   });
-  [['mtgSh','sh'],['mtgSm','sm'],['mtgEh','eh'],['mtgEm','em']].forEach(function(p){
-    var x=el(p[0]);if(x)x.addEventListener('change',function(){st[p[1]]=+x.value;redraw()});
-  });
+  var enEl=el('mtgEnd');
+  if(enEl)enEl.addEventListener('change',function(){st.end=+enEl.value;redraw()});
   var vn=el('mtgVenue');
   if(vn)vn.addEventListener('change',function(){st.venue=vn.value;redraw()});
   var tcY=el('mtgAddTcY'),tcN=el('mtgAddTcN');
@@ -4752,10 +4852,12 @@ function mtgWire(st,redraw,acts,opts){
   }
   if(tcY)tcY.addEventListener('click',function(){mtgTc=true;syncTc()});
   if(tcN)tcN.addEventListener('click',function(){mtgTc=false;syncTc()});
+  var idIn0=el('mtgAddId');
+  if(idIn0)idIn0.addEventListener('input',function(){idIn0.value=idIn0.value.replace(/[^0-9]/g,'')});
   var addB=document.querySelector('[data-madd]');
   if(addB)addB.addEventListener('click',function(){
     var idIn=el('mtgAddId'),gIn=el('mtgAddGrp');
-    var id=String(idIn.value||'').trim().toUpperCase();
+    var id=String(idIn.value||'').trim();
     if(!id){idIn.classList.add('invalid');idIn.focus();toast('Enter the PAC member\u2019s employee ID','err');return}
     var e=empById(id);
     if(!e){idIn.classList.add('invalid');idIn.focus();toast('Employee ID '+id+' is not in the employee directory','err');return}
@@ -4770,28 +4872,36 @@ function mtgWire(st,redraw,acts,opts){
   [['mtgReqIn','req'],['mtgUpIn','up']].forEach(function(p){
     var x=el(p[0]);if(!x)return;
     var kind=p[1];
-    function tokenize(){
-      var v=x.value;
-      var parts=v.split(',').map(function(s){return s.trim()}).filter(Boolean);
-      var added=false,unknown=null,dup=null;
+    x.setAttribute('inputmode','numeric');
+    function commit(raw){
+      var parts=String(raw||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
+      var added=0,unknown=null,dup=null;
       parts.forEach(function(t){
-        var tk=t.toUpperCase();
-        var e=empById(tk);
-        if(!e){unknown=tk;return}
+        var e=empById(t);
+        if(!e){unknown=t;return}
         var arr=kind==='req'?st.reqAt:st.upAcc;
-        if(arr.indexOf(tk)>-1){dup=tk;return}
-        arr.push(tk);added=true;
+        if(arr.indexOf(t)>-1){dup=t;return}
+        arr.push(t);added++;
       });
       if(kind==='req')st.rawReq='';else st.rawUp='';
       x.value='';
       renderChips(kind);
       if(unknown)toast('Employee ID '+unknown+' is not in the employee directory','err');
       else if(dup)toast('Employee ID '+dup+' is already added','err');
-      else if(added)toast((kind==='req'?'Required attendee':'Upload access member')+' added');
+      else if(added)toast(added+(added>1?' employee IDs':' employee ID')+' added');
     }
-    x.addEventListener('input',function(){if(kind==='req')st.rawReq=x.value;else st.rawUp=x.value});
-    x.addEventListener('keydown',function(ev){if(ev.key===','||ev.key==='Enter'){ev.preventDefault();tokenize()}});
-    x.addEventListener('blur',function(){if(x.value.trim())tokenize()});
+    x.addEventListener('input',function(){
+      x.value=x.value.replace(/[^0-9,]/g,'');
+      if(kind==='req')st.rawReq=x.value;else st.rawUp=x.value;
+      var c=x.value.indexOf(',');
+      if(c>-1){
+        var done=x.value.slice(0,c);
+        x.value=x.value.slice(c+1);
+        commit(done);
+      }
+    });
+    x.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();commit(x.value)}});
+    x.addEventListener('blur',function(){if(x.value.trim())commit(x.value)});
   });
   function renderChips(kind){
     var host=el('mtgChips_'+kind);if(!host)return;
@@ -4825,7 +4935,7 @@ function mtgWire(st,redraw,acts,opts){
         return;
       }
       if(act==='confirm'){
-        var err=mtgValidate(st,!opts.compact,opts.exKey);
+        var err=mtgValidate(st,!opts.compact,opts.exId);
         if(err){toast(err,'err');return}
         if(acts.confirm)acts.confirm(mtgBuild(st));
       }
@@ -4833,88 +4943,138 @@ function mtgWire(st,redraw,acts,opts){
   });
 }
 
-/* ---------- schedule meeting for an existing proposal (stage 1 panel) ---------- */
-function openMtgFlow(p){
+/* ---------- standalone Schedule meeting flow ----------
+   Opened from Workspace → Schedule meeting and Manage meeting → Schedule
+   meeting. Shows the "please ensure" checklist (Agree / Disagree) and then
+   the meeting form. onDone receives the created meeting (used by the
+   wizard's Select meeting step and the Link-to-meeting picker); when the
+   flow is opened over another modal, stacked=true keeps the layers intact. */
+function openScheduleMeeting(onDone,stacked){
   var st=mtgState();
   var phase='chk';
-  modal('Schedule meeting — '+DOC_META[p.doc].label,'','<div id="mgBody"></div>','',
+  function frame(title,sub,bodyHTML,mount){
+    if(stacked)stackModal(title,sub,bodyHTML,mount);
+    else modal(title,sub,bodyHTML,'',mount);
+  }
+  function dismiss(){if(stacked)closeStack();else closeModal()}
+  frame('Schedule meeting — PAC','','<div id="mgSchedBody"></div>',function(){
+    function redraw(){
+      var b=el('mgSchedBody');if(!b)return;
+      var ovs=document.querySelectorAll('.ws-modal-ov'),top=ovs[ovs.length-1];
+      function head(t,s){
+        var h3=top?top.querySelector('.ws-modal-head h3'):null,pp=top?top.querySelector('.ws-modal-head p'):null;
+        if(h3)h3.textContent=t;if(pp)pp.textContent=s||'';
+      }
+      if(phase==='chk'){
+        head('Schedule meeting — PAC','Confirmation before the meeting details');
+        b.innerHTML=chkHTML()
+          +'<div class="ws-actions"><button type="button" class="ws-btn ghost" id="mgChkNo">Disagree</button>'
+          +'<button type="button" class="ws-btn" id="mgChkYes">Agree</button></div>';
+        el('mgChkNo').addEventListener('click',dismiss);
+        el('mgChkYes').addEventListener('click',function(){phase='form';redraw()});
+      }else{
+        head('Schedule meeting — PAC','Meeting date, time, venue, members and quorum');
+        b.innerHTML=mtgFormHTML(st,{});
+        mtgWire(st,redraw,{
+          cancel:function(){dismiss()},
+          preview:function(){stackModal('Meeting details — preview','Review the details before confirming',mtgPreviewHTML(st),function(ov){
+            ov.insertAdjacentHTML('beforeend','<div class="ws-modal-foot"><button class="ws-btn ghost" id="mgPvCancel">Cancel</button></div>');
+            el('mgPvCancel').addEventListener('click',closeStack);
+          })},
+          confirm:function(m){
+            m.id=nextMtgId();
+            MEETINGS.push(m);
+            dismiss();
+            toast('Meeting scheduled — '+m.id+' · '+fmtD(m.date)+' · '+m.time);
+            if(onDone)onDone(m);
+          }
+        },{});
+      }
+    }
+    redraw();
+  });
+}
+
+/* ---------- link an unscheduled proposal to an existing meeting ---------- */
+function mtTileHTML(m,sel){
+  var n=linkedProps(m.id).filter(function(x){return x.status==='in-progress'}).length;
+  return '<button type="button" class="ws-mtile'+(sel===m.id?' sel':'')+'" data-lm="'+esc(m.id)+'">'
+    +'<span class="radio"></span><span class="mt-main"><b class="mt-date">'+fmtD(m.date)+' · '+esc(m.time)+'</b>'
+    +'<span class="mt-sub">'+esc(m.venue)+'</span>'
+    +'<span class="mt-meta">'+esc(m.propGroup||'Group not set')+' · '+m.members.length+' PAC members · agenda: '+n+'</span></span>'
+    +'<span class="mt-id">'+esc(m.id)+'</span></button>';
+}
+function openLinkMeeting(p){
+  var sel=null;
+  modal('Link to a scheduled meeting',esc(p.num)+' · '+esc(p.ver)+' — '+esc(p.title),
+    '<div id="mgLinkBody"></div>',
+    '<button class="ws-btn ghost" id="mgLinkCancel">Cancel</button><button class="ws-btn" id="mgLinkGo" disabled>'+IC.check+'Link meeting</button>',
     function(){
       function redraw(){
-        var b=el('mgBody');if(!b)return;
-        if(phase==='chk'){
-          el('wizModalTitle').textContent='Schedule meeting — '+DOC_META[p.doc].label;
-          el('wizModalSub').textContent='Confirmation before the meeting details';
-          b.innerHTML=chkHTML()
-            +'<div class="ws-actions"><button type="button" class="ws-btn ghost" id="mgChkNo">Disagree</button>'
-            +'<button type="button" class="ws-btn" id="mgChkYes">Agree</button></div>';
-          el('mgChkNo').addEventListener('click',closeModal);
-          el('mgChkYes').addEventListener('click',function(){phase='form';redraw()});
-        }else{
-          el('wizModalTitle').textContent='Schedule meeting — '+DOC_META[p.doc].label;
-          el('wizModalSub').textContent=esc(p.num)+' · '+esc(p.ver)+' — '+esc(p.title);
-          b.innerHTML=mtgFormHTML(st,{});
-          mtgWire(st,redraw,{
-            cancel:function(){closeModal()},
-            preview:function(){stackModal('Meeting details — preview',esc(p.num)+' · '+esc(p.ver),mtgPreviewHTML(st),function(ov){
-              ov.insertAdjacentHTML('beforeend','<div class="ws-modal-foot"><button class="ws-btn ghost" id="mgPvCancel">Cancel</button></div>');
-              el('mgPvCancel').addEventListener('click',closeStack);
-            })},
-            confirm:function(m){
-              p.meeting=m;
-              p.uploadAccess=m.upAcc.slice();
-              if(p.stage===0)p.stage=1;
-              if(WS.cur===p.id)WS.stage=p.stage;
-              closeModal();
-              toast('Meeting scheduled — '+fmtD(m.date)+' · '+m.time);
-              renderDetail();
-            }
-          },{});
-        }
+        var b=el('mgLinkBody');if(!b)return;
+        var list=upcomingMeetings();
+        b.innerHTML='<div class="ws-formsec"><h3>Select meeting</h3>'
+          +(list.length?'<div class="ws-mtiles">'+list.map(function(m){return mtTileHTML(m,sel)}).join('')+'</div>'
+            :'<div class="ws-mtile-empty">No upcoming meetings are scheduled yet. Schedule one first.</div>')
+          +'<div class="ws-actions" style="justify-content:flex-start;margin-top:10px"><button type="button" class="ws-btn ghost sm" id="mgLinkNew">'+IC.cal+'Schedule meeting</button></div></div>';
+        [].slice.call(b.querySelectorAll('[data-lm]')).forEach(function(bt){
+          bt.addEventListener('click',function(){sel=bt.dataset.lm;redraw()});
+        });
+        var g=el('mgLinkGo');
+        if(g)g.disabled=!sel;
+        el('mgLinkNew').addEventListener('click',function(){
+          openScheduleMeeting(function(m){sel=m.id;redraw()},true);
+        });
       }
       redraw();
+      el('mgLinkCancel').addEventListener('click',closeModal);
+      el('mgLinkGo').addEventListener('click',function(){
+        var m=mtgById(sel);
+        if(!m){toast('Select one of the existing scheduled meetings','err');return}
+        p.mtgId=m.id;
+        p.uploadAccess=namesOf(m.upAcc);
+        if(p.stage===0)p.stage=1;
+        if(WS.cur===p.id)WS.stage=p.stage;
+        closeModal();
+        toast('Linked to '+m.id+' — '+fmtD(m.date)+' · '+m.time);
+        renderDetail();
+      });
     });
 }
 
 /* ===== Transactions — Manage meeting ===== */
 var TX_MGLOG=[];
 function mgMeetings(){
-  var map={};
-  DATA.forEach(function(p){
-    if(!p.meeting)return;
-    var m=p.meeting;
-    if(m.held&&String(m.date).slice(0,4)<"2026")return;
-    var k=mgKey(m);
-    if(!map[k])map[k]={key:k,date:m.date,start:m.start!=null?m.start:parseHM(m.time),end:m.end!=null?m.end:(m.start!=null?m.start:parseHM(m.time))+parseDur(m.duration),venue:m.venue,mode:m.mode,held:!!m.held,heldOn:m.heldOn||'',props:[],members:m.members?m.members.length:0,propGroup:m.propGroup||'',reqAt:m.reqAt||[],upAcc:m.upAcc||[]};
-    map[k].props.push(p.id);
-  });
-  return Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){
-    if(a.date!==b.date)return a.date<b.date?1:-1;
-    return b.start-a.start;
+  return MEETINGS.slice().sort(function(a,b){
+    if(a.held!==b.held)return a.held?1:-1;
+    if(a.date!==b.date)return a.held?(a.date>b.date?-1:1):(a.date<b.date?-1:1);
+    return a.held?(b.start-a.start):(a.start-b.start);
   });
 }
-function mgMkey(key){
-  var ms=mgMeetings();
-  for(var i=0;i<ms.length;i++){if(ms[i].key===key)return ms[i]}
+function mgById(id){
+  for(var i=0;i<MEETINGS.length;i++){if(MEETINGS[i].id===id)return MEETINGS[i]}
   return null;
 }
+function mgMkey(key){return mgById(key)}
 function mgCardHTML(mm){
   var held=mm.held;
+  var props=linkedProps(mm.id);
   var h='<div class="mg-card'+(held?' held':'')+'"><div class="mg-head">'
-    +'<div><b>'+fmtD(mm.date)+'</b><span>'+hm(mm.start)+' – '+hm(mm.end)+' · '+esc(mm.venue)+'</span></div>'
+    +'<div><b>'+fmtD(mm.date)+'<span class="mg-idchip">'+esc(mm.id)+'</span></b><span>'+hm(mm.start)+' – '+hm(mm.end)+' · '+esc(mm.venue)+'</span></div>'
     +(held?'<span class="ws-status completed"><span class="d"></span>Held '+esc(mm.heldOn)+'</span>':'<span class="ws-status in-progress"><span class="d"></span>Scheduled</span>')
     +'</div>'
-    +'<div class="mg-props">'+mm.props.map(function(id){
-      var p=pById(id);if(!p)return '';
-      return '<div class="mg-prop-row"><span class="mg-pt">'+esc(p.title)+'</span><button type="button" class="ws-lnk" data-open-prop="'+esc(p.id)+'">'+esc(p.num)+' · '+esc(p.ver)+'</button></div>';
-    }).join('')+'</div>'
+    +'<div class="mg-props">'+(props.length?props.map(function(p){
+      return '<div class="mg-prop-row"><span class="mg-pt">'+esc(p.title)+'</span><span class="mg-pr"><button type="button" class="ws-lnk" data-open-prop="'+esc(p.id)+'">'+esc(p.num)+' · '+esc(p.ver)+'</button>'
+        +(held?'':'<button type="button" class="ws-lnk mg-shift" data-mgshift="'+esc(p.id)+'~'+esc(mm.id)+'">Shift</button>')+'</span></div>';
+    }).join(''):'<span class="mg-noagenda">No proposals linked to this meeting yet — proposals join during data entry.</span>')+'</div>'
     +'<div class="mg-meta">'
-    +'<span>'+IC.users+mm.members+' PAC member'+(mm.members===1?'':'s')+(mm.propGroup?' · proposes: '+esc(mm.propGroup):'')+'</span>'
+    +'<span>'+IC.users+mm.members.length+' PAC member'+(mm.members.length===1?'':'s')+(mm.propGroup?' · proposes: '+esc(mm.propGroup):'')+'</span>'
     +'<span>'+IC.user+'Required attendees: '+mm.reqAt.length+' · Upload access: '+mm.upAcc.length+'</span>'
     +'</div>'
     +(held?'':'<div class="ws-actions" style="padding-top:4px">'
-      +'<button class="ws-btn ghost sm" data-mgedit="'+esc(mm.key)+'">'+IC.edit+'Edit meeting</button>'
-      +'<button class="ws-btn ghost sm" data-mgres="'+esc(mm.key)+'">'+IC.clock+'Reschedule</button>'
-      +'<button class="ws-btn danger sm" data-mgdel="'+esc(mm.key)+'">'+IC.trash+'Delete meeting</button>'
+      +'<button class="ws-btn ghost sm" data-mgedit="'+esc(mm.id)+'">'+IC.edit+'Edit meeting</button>'
+      +'<button class="ws-btn ghost sm" data-mgres="'+esc(mm.id)+'">'+IC.clock+'Reschedule</button>'
+      +'<button class="ws-btn danger sm" data-mgdel="'+esc(mm.id)+'">'+IC.trash+'Delete meeting</button>'
       +'</div>')
     +'</div>';
   return h;
@@ -4922,7 +5082,9 @@ function mgCardHTML(mm){
 function mgManageRender(){
   var ms=mgMeetings();
   byId('sBody').innerHTML='<div class="page-wrap ws-wrap" style="padding:0">'
-    +notice('info',IC.info,'<b>Manage meeting.</b> Several proposals can share the same meeting date, time and venue — edit, reschedule or delete operates on the meeting as a whole and applies to every proposal in it.')
+    +notice('info',IC.info,'<b>Manage meeting.</b> Meetings are scheduled independently of proposals and linked during data entry. Use <b>Shift</b> to move a proposal to another meeting. Edit, reschedule or delete applies to the meeting as a whole.')
+    +'<div class="mg-toolbar"><button class="ws-btn" id="mgNew">'+IC.cal+'Schedule meeting</button>'
+    +'<span class="ws-count">'+upcomingMeetings().length+' upcoming · '+MEETINGS.filter(function(m){return m.held}).length+' held</span></div>'
     +(ms.length?ms.map(function(mm){return mgCardHTML(mm)}).join(''):txEmpty('No meetings scheduled.'))
     +'<div class="ws-formsec" style="margin-top:16px"><h3>Meeting changes audit trail</h3><div class="ws-tbl"><table><thead><tr><th style="width:120px">Action</th><th>Meeting</th><th>Change</th><th>Reason</th><th>By</th><th style="width:100px">On</th></tr></thead><tbody>'
     +(TX_MGLOG.length?TX_MGLOG.map(function(l){
@@ -4942,6 +5104,14 @@ function mgManageRender(){
   [].slice.call(document.querySelectorAll('[data-mgdel]')).forEach(function(b){
     b.addEventListener('click',function(){mgDelModal(b.dataset.mgdel)});
   });
+  [].slice.call(document.querySelectorAll('[data-mgshift]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var pr=b.dataset.mgshift.split('~');
+      mgShiftModal(pr[0],pr[1]);
+    });
+  });
+  var nb=el('mgNew');
+  if(nb)nb.addEventListener('click',function(){openScheduleMeeting(function(){mgManageRender()})});
 }
 function mgSummary(mm){return fmtD(mm.date)+' · '+hm(mm.start)+' – '+hm(mm.end)+' · '+mm.venue}
 function mgDescribe(oldM,newM){
@@ -4952,22 +5122,20 @@ function mgDescribe(oldM,newM){
   return ch.length?ch.join('; '):'details updated';
 }
 function mgApply(mm,patch,act,reason,extra){
-  var affected=DATA.filter(function(p){return p.meeting&&mgKey(p.meeting)===mm.key});
   var before=mgSummary(mm);
-  affected.forEach(function(p){
-    Object.keys(patch).forEach(function(k){p.meeting[k]=patch[k]});
-    if(patch.upAcc)p.uploadAccess=patch.upAcc.slice();
-    if(patch.members)p.meeting.quorum=patch.members.length;
+  Object.keys(patch).forEach(function(k){mm[k]=patch[k]});
+  if(patch.members)mm.quorum=patch.members.length;
+  var n=0;
+  DATA.forEach(function(p){
+    if(p.mtgId===mm.id){n++;if(patch.upAcc)p.uploadAccess=namesOf(patch.upAcc)}
   });
-  TX_MGLOG.unshift({act:act,meeting:before,change:extra&&extra.change?extra.change:'details updated',reason:reason,by:'PAC Secretariat',at:DEMO_DATE});
-  toast(act+' applied to '+affected.length+' proposal'+(affected.length===1?'':'s')+' — '+before);
+  TX_MGLOG.unshift({act:act,meeting:before,change:extra&&extra.change?extra.change:'details updated',reason:reason||'—',by:'PAC Secretariat',at:DEMO_DATE});
+  toast(act+' saved — '+before+(n?' · '+n+' linked proposal'+(n===1?'':'s')+' affected':''));
 }
 function mgEditModal(key){
   var mm=mgMkey(key);if(!mm)return;
-  var lead=null;
-  DATA.forEach(function(p){if(!lead&&p.meeting&&mgKey(p.meeting)===key)lead=p});
   var st=mtgState();
-  mtgFill(st,lead?lead.meeting:mm);
+  mtgFill(st,mm);
   if(!st.members.length){
     st.members=['A','B','C'].map(function(g){
       var e=EMP_DIR.filter(function(x){return x.mtype==='Mandated'&&x.grp===g})[0];
@@ -4975,10 +5143,11 @@ function mgEditModal(key){
     });
     st.propGroup=st.propGroup||GROUP_LIST[0];
   }
-  if(!st.reqAt.length)st.reqAt=['E10021','E10108','E10189'];
-  if(!st.upAcc.length)st.upAcc=['E10021'];
+  if(!st.reqAt.length)st.reqAt=['10021','10108','10189'];
+  if(!st.upAcc.length)st.upAcc=['10021'];
   st.quorumOk=true;
-  modal('Edit meeting','Applies to every proposal in this meeting — '+mm.props.map(function(id){var p=pById(id);return p?p.num+' · '+p.ver:''}).filter(Boolean).join(', '),
+  var linked=linkedProps(mm.id).map(function(p){return p.num+' · '+p.ver}).join(', ');
+  modal('Edit meeting','Applies to the meeting as a whole'+(linked?' — linked proposals: '+linked:''),
     '<div id="mgEdBody"></div>','',
     function(){
       function redraw(){
@@ -4991,14 +5160,14 @@ function mgEditModal(key){
             el('mgPvCancel').addEventListener('click',closeStack);
           })},
           confirm:function(m){
-            var cf=slotConflict(m.date,m.start,m.end,m.venue,mm.key);
+            var cf=slotConflict(m.date,m.start,m.end,m.venue,mm.id);
             if(cf){toast(esc(cf.venue)+' is already booked '+hm(cf.start)+' – '+hm(cf.end)+' on '+fmtD(m.date),'err');return}
             var oldDesc=mgDescribe(mm,m);
-            mgApply(mm,{date:m.date,start:m.start,end:m.end,time:m.time,duration:m.duration,venue:m.venue,mode:m.mode,members:m.members,propGroup:m.propGroup,reqAt:m.reqAt,upAcc:m.upAcc,quorum:m.members.length},'Edit meeting',null,{change:oldDesc});
+            mgApply(mm,{date:m.date,start:m.start,end:m.end,time:m.time,duration:m.duration,venue:m.venue,mode:m.mode,members:m.members,propGroup:m.propGroup,reqAt:m.reqAt,upAcc:m.upAcc},'Edit meeting',null,{change:oldDesc});
             closeModal();
             mgManageRender();
           }
-        },{exKey:mm.key});
+        },{exId:mm.id});
       }
       redraw();
     });
@@ -5006,8 +5175,8 @@ function mgEditModal(key){
 function mgResModal(key){
   var mm=mgMkey(key);if(!mm)return;
   var st=mtgState();
-  mtgFill(st,{date:mm.date,start:mm.start,end:mm.end,venue:mm.venue});
-  modal('Reschedule meeting','Date, time slot and venue are changed for every proposal in this meeting. Member details are preserved.',
+  mtgFill(st,mm);
+  modal('Reschedule meeting','Date, time and venue are changed for the meeting as a whole. Member details are preserved.',
     '<div id="mgRsBody"></div>','',
     function(){
       function redraw(){
@@ -5016,24 +5185,25 @@ function mgResModal(key){
         mtgWire(st,redraw,{
           cancel:function(){closeModal()},
           confirm:function(m){
-            var cf=slotConflict(m.date,m.start,m.end,m.venue,mm.key);
+            var cf=slotConflict(m.date,m.start,m.end,m.venue,mm.id);
             if(cf){toast(esc(cf.venue)+' is already booked '+hm(cf.start)+' – '+hm(cf.end)+' on '+fmtD(m.date),'err');return}
             var reason=el('mtgReason')?el('mtgReason').value:'Rescheduled';
             var oldDesc=mgDescribe(mm,m);
-            mgApply(mm,{date:m.date,start:m.start,end:m.end,time:m.time,duration:m.duration,venue:m.venue},'Reschedule meeting',reason,{change:oldDesc});
+            mgApply(mm,{date:m.date,start:m.start,end:m.end,time:m.time,duration:m.duration,venue:m.venue,mode:m.mode},'Reschedule meeting',reason,{change:oldDesc});
             closeModal();
             mgManageRender();
           }
-        },{compact:true,exKey:mm.key});
+        },{compact:true,exId:mm.id});
       }
       redraw();
     });
 }
 function mgDelModal(key){
   var mm=mgMkey(key);if(!mm)return;
-  var deep=mm.props.some(function(id){var p=pById(id);return p&&p.stage>1&&!p.meeting.held});
-  modal('Delete meeting','The proposals in this meeting go back to Schedule meeting with their data preserved.',
-    (deep?notice('warn',IC.alert,'<b>Delete is blocked.</b> Data entry has been submitted for at least one proposal in this meeting — reschedule the meeting instead.'):notice('warn',IC.alert,'<b>'+mm.props.length+' proposal'+(mm.props.length===1?'':'s')+'</b> will return to Schedule meeting: '+mm.props.map(function(id){var p=pById(id);return esc(p.num+' · '+p.ver)}).join(', '))
+  var props=linkedProps(mm.id);
+  var deep=props.some(function(p){return p.stage>1});
+  modal('Delete meeting','The linked proposals go back to the Link meeting state with their data preserved.',
+    (deep?notice('warn',IC.alert,'<b>Delete is blocked.</b> Data entry has been submitted for at least one proposal in this meeting — reschedule the meeting instead.'):notice('warn',IC.alert,(props.length?'<b>'+props.length+' proposal'+(props.length===1?'':'s')+'</b> will be unlinked: '+props.map(function(p){return esc(p.num+' · '+p.ver)}).join(', '):'No proposals are linked to this meeting.'))
       +'<label class="ws-field"><span>Reason <i>*</i></span><select id="mgDelReason">'+REASONS.map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</select></label>'),
     '<button class="ws-btn ghost" id="mgDelCancel">Cancel</button><button class="ws-btn danger" id="mgDelGo"'+(deep?' disabled':'')+'>Delete meeting</button>',
     function(){
@@ -5041,15 +5211,38 @@ function mgDelModal(key){
       el('mgDelGo').addEventListener('click',function(){
         if(deep)return;
         var reason=el('mgDelReason').value;
-        DATA.forEach(function(p){
-          if(p.meeting&&mgKey(p.meeting)===mm.key){
-            p.meeting=null;
-            if(p.stage<=1)p.stage=0;
-          }
-        });
-        TX_MGLOG.unshift({act:'Delete meeting',meeting:mgSummary(mm),change:'meeting removed — '+mm.props.length+' proposal'+(mm.props.length===1?'':'s')+' back to Schedule meeting',reason:reason,by:'PAC Secretariat',at:DEMO_DATE});
+        DATA.forEach(function(p){if(p.mtgId===mm.id){p.mtgId=null;if(p.stage<=1)p.stage=0}});
+        var ix=MEETINGS.indexOf(mm);
+        if(ix>-1)MEETINGS.splice(ix,1);
+        TX_MGLOG.unshift({act:'Delete meeting',meeting:mgSummary(mm),change:'meeting removed — '+props.length+' proposal'+(props.length===1?'':'s')+' unlinked',reason:reason,by:'PAC Secretariat',at:DEMO_DATE});
         closeModal();
-        toast('Meeting deleted — proposals returned to Schedule meeting');
+        toast('Meeting deleted — linked proposals returned to Link meeting');
+        mgManageRender();
+      });
+    });
+}
+/* ---- shift a proposal from one meeting to another ---- */
+function mgShiftModal(pid,fromId){
+  var p=pById(pid);if(!p)return;
+  var cur=mtgById(fromId);
+  var targets=upcomingMeetings().filter(function(m){return m.id!==fromId});
+  modal('Shift proposal to another meeting',esc(p.num)+' · '+esc(p.ver)+' — '+esc(p.title),
+    '<div class="ws-formsec"><h3>Current meeting</h3>'
+    +(cur?'<div class="ws-rogrid" style="margin-bottom:10px">'+ro('Meeting',esc(cur.id))+ro('Date &amp; time',fmtD(cur.date)+' · '+esc(cur.time))+ro('Venue',esc(cur.venue))+'</div>':'')
+    +'<h3>Shift to</h3><label class="ws-field"><span>Target meeting <i>*</i></span><select id="mgShiftSel">'
+    +(targets.length?targets.map(function(m){return '<option value="'+esc(m.id)+'">'+esc(m.id)+' — '+fmtD(m.date)+' · '+esc(m.time)+' · '+esc(m.venue)+'</option>'}).join(''):'<option value="">No other upcoming meetings</option>')
+    +'</select></label></div>',
+    '<button class="ws-btn ghost" id="mgShiftCancel">Cancel</button><button class="ws-btn" id="mgShiftGo"'+(targets.length?'':' disabled')+'>Shift proposal</button>',
+    function(){
+      el('mgShiftCancel').addEventListener('click',closeModal);
+      el('mgShiftGo').addEventListener('click',function(){
+        var tgt=mgById(el('mgShiftSel').value);
+        if(!tgt){toast('Select the target meeting','err');return}
+        p.mtgId=tgt.id;
+        p.uploadAccess=namesOf(tgt.upAcc);
+        TX_MGLOG.unshift({act:'Shift proposal',meeting:cur?mgSummary(cur):'—',change:esc(p.num)+' · '+esc(p.ver)+' → '+tgt.id+' ('+fmtD(tgt.date)+' · '+tgt.time+')',reason:'Shifted to another scheduled meeting',by:'PAC Secretariat',at:DEMO_DATE});
+        closeModal();
+        toast('Shifted to '+tgt.id+' — '+fmtD(tgt.date)+' · '+tgt.time);
         mgManageRender();
       });
     });
@@ -5082,16 +5275,12 @@ var TX_ECLOG=[
 var TX_RENDER={};
 
 function txMeetings(){
-  var map={};
-  DATA.forEach(function(p){
-    if(!p.meeting)return;
-    var d=p.meeting.date;
-    var recent=future(d)||String(p.meeting.heldOn||'').indexOf('2026')>-1;
-    if(!recent)return;
-    if(!map[d])map[d]={date:d,venue:p.meeting.venue,time:p.meeting.time,held:p.meeting.held,props:[]};
-    map[d].props.push(p.id);
+  var out=[];
+  MEETINGS.forEach(function(m){
+    if(!(future(m.date)||(m.held&&String(m.heldOn||'').indexOf('2026')>-1)))return;
+    out.push({date:m.date,venue:m.venue,time:m.time,held:m.held,props:linkedProps(m.id).map(function(p){return p.id})});
   });
-  return Object.keys(map).sort().map(function(k){return map[k]});
+  return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 }
 function txBuildItems(m){
   var items=[];
